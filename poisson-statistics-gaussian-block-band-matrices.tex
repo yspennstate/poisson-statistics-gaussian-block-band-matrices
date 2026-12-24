@@ -1,0 +1,774 @@
+\documentclass[11pt]{article}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\emergencystretch=1.5em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\PPP}{\operatorname{PPP}}
+\newcommand{\Reop}{\operatorname{Re}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Ln}{\mathsf L}
+\newcommand{\eps}{\varepsilon}
+
+\title{Poisson statistics at zero for periodic Gaussian\\ block band matrices}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Take an $N\times N$ complex Gaussian matrix made of $W\times W$ blocks arranged on a cycle, with independent entries of variance $1/(3W)$ in the diagonal and the two neighbouring block diagonals and zeros elsewhere. We prove that the eigenvalues near zero, multiplied by $\sqrt{N/\pi}$, converge to the planar Poisson process of unit intensity whenever $W\to\infty$ and $W=o(\sqrt N)$. Han had obtained this limit under $W(\log N)^{3/2}=o(\sqrt N)$ and asked whether the logarithmic margin can be removed. The proof writes the eigenvalue intensity and its two-point Palm quantities as integrals over the block masses of one eigenline, compares them with positive sums over integer currents, and controls those sums by a transfer operator whose second-order behaviour is fixed by a reflection symmetry. Invariance of the spectrum under small block shifts follows from unitary rotations of rows, and a superposition of independently shifted arcs then gives the Poisson limit.
+\end{abstract}
+
+\noindent\emph{2020 Mathematics Subject Classification.} 60B20 (primary); 15B52, 82B44 (secondary).
+
+\noindent\emph{Keywords.} Non-Hermitian random band matrix; Poisson eigenvalue statistics; localization; Kac--Rice formula; transfer operator.
+
+\section{Introduction}\label{sec:intro}
+
+\phantomsection\label{nt:model}
+Let $m\ge3$ and $W\ge1$ be integers, $N=mW$, and index $m$ blocks of $W$ coordinates each by the cycle $\Z/m\Z$. Let $X$ be the $N\times N$ random matrix whose entries in the blocks $(i,j)$ with $j\in\{i-1,i,i+1\}$ are independent circular complex Gaussians with $\E|X_{ab}|^2=1/(3W)$, and whose other entries vanish (\cref{fig:model}). We write $\spec X$ for the eigenvalues of $X$, $d^2u$ for planar Lebesgue measure, $\PPP(c\,d^2u)$ for the Poisson point process with intensity $c$ with respect to $d^2u$, and $t=N/W^2=m/W$.
+
+We prove that these eigenvalues are asymptotically Poisson on the whole range $W=o(\sqrt N)$.
+
+\begin{theorem}\label{thm:main}
+If $W\to\infty$ and $W/\sqrt N\to0$, then
+\[
+ \sum_{\lambda\in\spec X}\delta_{\sqrt{N/\pi}\,\lambda}\ \Longrightarrow\ \PPP(d^2u)
+\]
+in distribution for the vague topology.
+\end{theorem}
+
+In words, the eigenvalues of $X$ near zero, seen on the scale of their mean spacing, look like independent uniformly scattered points as soon as the number of blocks is much larger than the block size. The heuristic reason is localization. An eigenvector of such a matrix is expected to occupy about $W^2$ coordinates, so for $N$ much larger than $W^2$ two eigenvalues near zero typically come from distant stretches of the cycle and are nearly independent.
+
+\phantomsection\label{nt:han}%
+The width $W$ of order $\sqrt N$ separates two kinds of behaviour of such matrices, as it does for Hermitian band matrices, where the threshold goes back to the physics literature \cite{FM}. Han \cite{Han} studied the model above throughout the bulk $|z|^2\le1-\delta$ of the unit disk. For $W/\sqrt N\to\infty$ the local statistics at bulk points are those of the Ginibre ensemble \cite{Ginibre}, and for $N/W^2\to\tau\in(0,\infty)$ they converge to a crossover process \cite[Theorems~1.6 and~1.8]{Han}. On the other side, \cite[Theorem~1.5]{Han} gives the Poisson limit under the condition $W(\log N)^{3/2}=o(\sqrt N)$, and \cite{Han} lists as open the direct Poisson limit for every sequence with $W=o(\sqrt N)$, without that logarithmic margin. In the critical regime $N/W^2\to\tau$, Han proved that the limiting correlation functions are unchanged by bounded block shifts~\cite[Proposition~21.1]{Han}, and that the limiting point processes become Poisson as $\tau\to\infty$~\cite[Theorem~22.1]{Han}. \Cref{prop:rotate} is a counterpart of the first statement for $t\to\infty$, proved here by unitary rotations of rows, and \cref{lem:disk,lem:core} follow~\cite[Lemmas~19.3 and~22.2]{Han}. \Cref{thm:main} settles this at the spectral point zero. Since bounded widths fall under \cite[Theorem~1.5]{Han}, the eigenvalues at zero, unfolded by their mean density, are asymptotically Poisson for every sequence with $W=o(\sqrt N)$. Points $z\ne0$ of the bulk are not treated here (\cref{sec:open}). \Cref{fig:model} shows where the new range lies.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=0.34]
+ \foreach \i in {0,...,7} {
+   \foreach \off in {-1,0,1} {
+     \pgfmathtruncatemacro{\j}{mod(\i+\off+8,8)}
+     \fill[pattern=north east lines] (\j,7-\i) rectangle ++(1,1);
+   }
+ }
+ \draw[step=1,very thin] (0,0) grid (8,8);
+ \draw (0,0) rectangle (8,8);
+ \node[below] at (4,0) {\footnotesize $m=8$ blocks of size $W$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \draw[->] (0,0) -- (9.4,0) node[below] {\footnotesize $W$};
+ \foreach \x/\lab in {4.2/{$\sqrt N(\log N)^{-3/2}$},6.6/{$\sqrt N$}} {
+   \draw (\x,0.12) -- (\x,-0.12) node[below] {\footnotesize \lab};
+ }
+ \draw[thick] (0.1,0.35) -- node[above] {\footnotesize Poisson \cite{Han}} (4.2,0.35);
+ \draw[line width=3pt] (4.2,0.35) -- node[above] {\footnotesize \cref{thm:main}} (6.6,0.35);
+ \draw[thick,densely dashed] (6.6,0.35) -- node[above] {\footnotesize Ginibre \cite{Han}} (9.0,0.35);
+ \node[above] at (6.6,0.95) {\footnotesize crossover \cite{Han}};
+ \draw[->,thin] (6.6,0.98) -- (6.6,0.55);
+\end{tikzpicture}
+\caption{Left: the block pattern of $X$, with its two corner blocks. Right: local statistics at zero according to the block size (the axis is schematic). Unfolded Poisson statistics were known below $\sqrt N(\log N)^{-3/2}$; \cref{thm:main} extends them up to $o(\sqrt N)$.}
+\label{fig:model}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_points.pdf}
+\caption{Eigenvalues near zero, multiplied by $\sqrt{N/\pi}$, of one sample with $N=4096$ for each of three block sizes. The circle has radius $3.2$. A Poisson pattern has clusters and holes; a Ginibre pattern is visibly more regular.}
+\label{fig:points}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{fig_pairs.pdf}
+\phantomsection\label{nt:figr}%
+\caption{Pair correlation, as a function of the distance $r$ between two rescaled eigenvalues, estimated from $300$ samples with $N=4096$; the bars show one standard error (jackknife over the samples). The dashed line is the Poisson value $1$ and the dotted curve is the Ginibre function $1-e^{-\pi r^2}$. At $W=8$, where $N/W^2=64$, the repulsion left is much weaker than at $W=64$ and $W=512$. The figure is an illustration at one size and is not used in the proofs.}
+\label{fig:pairs}
+\end{figure}
+
+\paragraph{Related work.} For Hermitian Gaussian band matrices, Poisson bulk statistics under $W^2\ll N/\log N$ were established in \cite{FZ}; earlier results cover fixed or slowly growing bandwidth \cite{BH,HK}. For non-Hermitian band matrices much of the literature concerns the global circular law, see \cite{JJLO,HanProfile,HanCircular} and the references there. The second correlation function of characteristic polynomials of non-Hermitian band matrices exhibits the same crossover at $W\sim\sqrt N$ \cite{SS1,SS2}. Transfer operators have been a basic tool for one-dimensional band matrices, for instance for the density of states of Hermitian block band matrices \cite{SSdos}.
+
+\paragraph{Outline of the proof.} Han's theorem covers $N/W^2\gg(\log N)^3$, so only a window in which $t$ grows at most polylogarithmically in $W$ remains (\cref{sec:reduction}). The difficulty there is that all estimates must be uniform in $t$. The starting point is that the density of eigenvalues at a point, and the Palm expectation that controls pairs of eigenvalues, are integrals over a single kernel line, and that after conditioning, the integrand depends on the line only through its $m$ block masses $\mu_i$ (\cref{sec:oneline}). The determinant that appears there is bounded above and, for one marked block, below by positive sums in which every bond of the cycle carries an integer current (\cref{sec:minors}). These sums are traces of products of operators on a fixed space. Their length $m=tW$ is larger than $W$, so relative errors of order $1/W$ per factor cannot be dropped; a reflection symmetry identifies the first correction exactly (\cref{sec:transfer}). This yields sharp one-line estimates and decay between far-apart blocks (\cref{sec:consequences}). Unitary rotations of rows show that the spectrum is unchanged, in distribution and at the local scale, by small shifts of the blocks (\cref{sec:rotations}). Cutting the cycle into about $t^{7/8}$ arcs, shifting each by an independent amount and superposing the results gives the Poisson limit (\cref{sec:poisson}). This last step follows the arc and disk arguments of \cite[Sections~19, 21 and~22]{Han}. A table of notation is at the end of the paper.
+
+\section{Reduction to a polylogarithmic window}\label{sec:reduction}
+
+\phantomsection\label{nt:scale}
+It is convenient to work with $u=\sqrt N\lambda$, $\lambda\in\spec X$, and to rescale by $1/\sqrt\pi$ at the end. By \cite[Theorem~1.5]{Han}, if $W(\log N)^{3/2}=o(\sqrt N)$ and $W\to\infty$, then the points $u$ converge to $\PPP(\pi^{-1}d^2u)$, which is \cref{thm:main}. The condition reads $t/(\log N)^3\to\infty$. A subsequence along which a Laplace functional stays away from its proposed limit therefore has $t\le C(\log N)^3$, and then $\log N=O(\log W)$ because $N=tW^2$. So it suffices to prove the theorem when
+\begin{equation}\label{range}
+ t=\frac mW\to\infty,\qquad t\le C_0(\log W)^3,
+\end{equation}
+for an arbitrary constant $C_0$. This is assumed from now on.
+
+\phantomsection\label{nt:conventions}
+Constants $c,C>0$ may depend on $C_0$ and may change from line to line. A bound that is polynomial in $t$ always has a fixed degree, and $O_*(W^{-c})$ denotes a quantity bounded by $C(1+t)^{C}W^{-c}$. Distances between blocks are distances on the cycle, $B_R(u)$ is the open disk of radius $R$ about $u\in\C$, and the variance of a complex Gaussian is the expectation of its squared modulus. As usual $\E$ is expectation, $\C$, $\R$ and $\Z$ are the complex numbers, the reals and the integers, $o(\cdot)$ and $O(\cdot)$ are the order symbols, $\delta_x$ is the unit point mass at $x$, $\diag$ forms a block diagonal matrix, $I_W$ is the identity of size $W$, and $z$ denotes a point of the unit disk. The signs $\ll$ and $\gg$ mean that the ratio of the two sides tends to zero or to infinity, $\asymp$ means that it stays bounded above and below, and $\perp$ denotes the orthogonal complement.
+
+\section{A one-line integral}\label{sec:oneline}
+
+This section writes the root density and its Palm kernel as integrals over the block masses, and expands the determinant that appears in them.
+
+\phantomsection\label{nt:shift}
+For an array $b=(b_1,\dots,b_m)$ of complex numbers put $\M_b=\diag(b_1I_W,\dots,b_mI_W)$, and let
+\[
+ G=\sqrt{3W}\,X,\qquad \alpha=\sqrt{3/m},\qquad Y=G-\alpha\M_b .
+\]
+The entries of $G$ on its support are standard complex Gaussians. Since $\alpha/\sqrt{3W}=N^{-1/2}$, the matrix $Y$ is singular exactly when $u$ is an eigenvalue of $\sqrt N X$ for $b_i\equiv u$.
+
+\phantomsection\label{nt:pencil}
+Let $h=(h_1,\dots,h_m)$ be a second array, the direction, and let $p(w)=\det(Y-\alpha w\M_h)$ for $w\in\C$. The typical choice is $h=\one_I$, the indicator of an arc $I$ of consecutive blocks, possibly the whole cycle. We denote by $L_b(h)$ the density at $w=0$ of the roots of $p$, multiplied by $\pi$, and we set
+\[
+ K_b(h,w)=L_b(h)\,\E^0\Bigl|\frac{p(w)}{w\,p'(0)}\Bigr|^2,
+\]
+where $\E^0$ is the expectation under the Palm measure of a root at zero, that is, the disintegration of the expected sum over roots. The quotient equals one at $w=0$. The formulas below give specific versions of $L_b$ and $K_b$, defined for every $b$, and we use those. For $h\ne0$, simple roots and a nonzero leading coefficient occur almost surely, and at a root the right kernel vector $r$ has a nonzero component in every block; one checks this on a diagonal matrix with distinct crossings plus a small weighted cyclic permutation, for which the kernel recursion has no vanishing component.
+
+\phantomsection\label{nt:masses}
+Write $r=(r_1,\dots,r_m)$ by blocks and set, normalising by $\mu_m=1$,
+\[
+ \mu_i=|r_i|^2,\quad x_i=\log\mu_i,\quad y_i=x_{i+1}-x_i,\quad S_i=\sum_{j\sim i}\mu_j,\quad P_{ij}=\frac{\mu_j}{S_i}\ \ (j\sim i),
+\]
+where $j\sim i$ means $j\in\{i-1,i,i+1\}$. Indices are read modulo $m$, so that $\sum_i y_i=0$. The law of $G$ and the matrices $\M_b$, $\M_h$ are invariant under conjugation by block-diagonal unitaries, so one may take $r_i=\sqrt{\mu_i}\,e_1$, where $e_1$ is the first basis vector of $\C^W$.
+
+\leavevmode\phantomsection\label{nt:forms}%
+Condition on $Yr=0$, one linear constraint for each row. A variation of $r$ splits into amplitude variations $\sqrt{\mu_i}\,v_ie_1$ with $v=(v_1,\dots,v_m)\in\C^m$, and $W-1$ transverse coordinates in each block. Put $(Pv)_i=\sum_{j\sim i}P_{ij}v_j$,
+\[
+ Q_i(v)=S_i\Bigl(\sum_{j\sim i}P_{ij}|v_j|^2-|(Pv)_i|^2\Bigr),\qquad c_i=b_i+wh_i .
+\]
+Gaussian regression shows the following. In the transverse columns the entries remain independent standard Gaussians on their support, except that the transverse diagonal entries of block $i$ have mean $-\alpha c_i$. In the amplitude directions the image of $v$ under row $a$ of block $i$ of $Y-\alpha w\M_h$ has conditional variance $Q_i(v)$, and it has mean zero except for $a=1$, where the mean is
+\begin{equation}\label{mean}
+ \alpha\sqrt{\mu_i}\,\bigl[b_i\bigl((Pv)_i-v_i\bigr)-wh_iv_i\bigr].
+\end{equation}
+
+\begin{proposition}\label{prop:oneline}
+\phantomsection\label{nt:oneline}
+Let $M_w$ be the $N\times N$ matrix of $Y-\alpha w\M_h$ on the $m$ amplitude directions and the $N-m$ transverse directions, and let $\E_{Yr=0}$ be the conditional expectation just described. There is a constant $\Gamma_{W,m}>0$, depending only on $W$ and $m$, such that for $w\ne0$
+\begin{equation}\label{measure}
+ K_b(h,w)=\Gamma_{W,m}\int_{\R^{m-1}} e^{-\alpha^2\sum_i|b_i|^2\mu_i/S_i}\prod_{i=1}^m\Bigl(\frac{\mu_i}{S_i}\Bigr)^{W}\mu_i^{-1}\ \frac{\E_{Yr=0}|\det M_w|^2}{|w|^2}\ \prod_{i<m}dx_i ,
+\end{equation}
+and $L_b(h)$ is the limit of the right side as $w\to0$.
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{nt:kr}
+By the Kac--Rice formula \cite{AW} in projective space, as in \cite[Section~2]{Han}, the density of roots at $w=0$ is
+\[
+ \int_{\mathbb P^{N-1}}p_{Yr}(0)\,\E\bigl[|\det J_r|^2\bigm| Yr=0\bigr]\,dr ,
+\]
+where $r$ is a unit vector, $p_{Yr}$ is the density of $Yr$, $dr$ is the Fubini--Study volume, and $J_r$ consists of the columns of $Y$ on an orthonormal basis of $r^\perp$ followed by $-\alpha\M_hr$. By the block unitary invariance the integrand depends only on the block masses. Parametrise them by $\mu_1,\dots,\mu_{m-1}$ with $\mu_m=1$ and write $R=\sum_i\mu_i$. The block masses of a uniform unit vector have the Dirichlet density, which in these variables is proportional to $\prod_{i<m}\mu_i^{W}dx_i\,R^{-N}$. The unit vector along $r$ has block masses $\mu_i/R$, so $p_{Yr}(0)=\prod_i(R/(\pi S_i))^{W}\exp(-\alpha^2|b_i|^2\mu_i/S_i)$. Finally, replacing the orthonormal basis of $r^\perp$ by the amplitude vectors with $v_m=0$ and the transverse vectors multiplies the determinant by the volume of their projections on $r^\perp$, whose square is $\prod_{i<m}\mu_i/R$. Hence $|\det J_r|^2=|\det J|^2/\prod_{i<m}\mu_i$, where $J$ has the columns $-\alpha\M_hr$ and $Y$ applied to these vectors, with $r$ now not normalised. The powers of $R$ cancel, and the product of the three factors is the weight in \eqref{measure} times $|\det J|^2$. This gives the formula for $L_b(h)$.
+
+For $K_b$, add the constant amplitude vector $v\equiv1$, which is $r$ itself, to the vectors with $v_m=0$; this change of basis of $\C^m$ has determinant one. On $Yr=0$ we have $(Y-\alpha w\M_h)r=-\alpha w\M_hr$, so $\det M_w/w$ tends to $\det J$ as $w\to0$ and equals $\det J$ times $p(w)/(wp'(0))$. Inserting this in the Palm expectation gives \eqref{measure}.
+\end{proof}
+
+\noindent No inverse moment of a determinant appears in \eqref{measure}.
+
+\phantomsection\label{nt:coeff}
+The expectation in \eqref{measure} has an explicit expansion. Let $z_1,\dots,z_m$ be commuting variables, $Z_i=z_{i-1}+z_i+z_{i+1}$, and let $0\le\ell_i\le W-1$ and $n_i=W-\ell_i$. In the next formula Hermitian forms in $v$ stand for their matrices and $[z^{n}]$ denotes the coefficient of $z_1^{n_1}\cdots z_m^{n_m}$.
+
+\begin{lemma}\label{lem:coeff}
+$\E_{Yr=0}|\det M_w|^2$ equals the sum over $\ell=(\ell_1,\dots,\ell_m)$ of
+\begin{equation}\label{coeff}
+\begin{aligned}
+ &\prod_i\Bigl[\binom{W-1}{\ell_i}\bigl(\alpha^2|c_i|^2\bigr)^{\ell_i}n_i!\Bigr]\,[z^{n}]\ \prod_iZ_i^{n_i-1}\\
+ &\qquad\times\det\Bigl(\sum_iz_i\Bigl[Q_i+\frac{\alpha^2\mu_i}{n_i}\bigl|b_i\bigl((Pv)_i-v_i\bigr)-wh_iv_i\bigr|^2\Bigr]\Bigr).
+\end{aligned}
+\end{equation}
+The coefficient is nondecreasing when positive semidefinite forms are added to the forms inside the determinant.
+\end{lemma}
+
+\begin{proof}
+Expand the determinant in the deterministic transverse diagonal entries $-\alpha c_i$. Choosing $\ell_i$ of them in block $i$ deletes the corresponding rows and columns, and terms with different choices are orthogonal, which gives the first two factors. \phantomsection\label{nt:sigma}%
+The remaining $n_i$ rows of each block are independent. For a square matrix with independent rows, $\E|\det|^2$ is the coefficient of the product of one variable per row in the determinant of the variable-weighted sum of the second moment matrices of the rows. In block $i$, $n_i-1$ rows have a common second moment matrix $\Sigma_0$ and the first row has $\Sigma_0+\Sigma_1$, where $\Sigma_1$ comes from \eqref{mean} and has rank one. The multilinear functional on $(\Sigma_0+\Sigma_1,\Sigma_0,\dots,\Sigma_0)$ equals its value on $n_i$ copies of $\Sigma_0+\Sigma_1/n_i$, because terms using $\Sigma_1$ twice vanish and the $n_i$ terms using it once are equal. Identifying the variables of one block produces the factor $n_i!$. The matrix $\Sigma_0$ splits into the form $Q_i$ on the amplitudes and the identity on the surviving transverse columns of the three neighbouring blocks, of which block $j$ has $n_j-1$. Hence the determinant factorises into the displayed one times $\prod_jZ_j^{n_j-1}$. Monotonicity follows by expanding the increments into rank-one forms.
+\end{proof}
+
+Divide \eqref{coeff} by $\prod_iW!\,3^{W-1}$ and use $Z_i/3$ in the transverse factor. Since $\alpha^2/3=1/m$, the weight in front of the coefficient becomes
+\begin{equation}\label{ell}
+ \prod_i\Bigl(1-\frac{\ell_i}{W}\Bigr)\frac{(|c_i|^2/m)^{\ell_i}}{\ell_i!}.
+\end{equation}
+\phantomsection\label{nt:alloc}%
+The expansion of $\prod_i(Z_i/3)^{n_i-1}$ describes $n_i-1$ independent uniform choices of a neighbouring row block by each transverse column of block $i$. It is convenient to have $n=W-1$ choices for every $\ell$. If $D_i$ is the number of columns of block $i$ choosing block $i$ itself among these $n$, one must multiply by $\prod_i3^{\ell_i}(D_i)_{\ell_i}/(n)_{\ell_i}$, with falling factorials, since prescribing $\ell_i$ self-choices and deleting them lowers both the number of choices and the number of rows needed from block $i$ by $\ell_i$. The identity also holds when $D_i<\ell_i$.
+
+\paragraph{Normalisation.} At $b=0$ there is a second formula,
+\begin{equation}\label{norm}
+ L_0(h)=\frac1N\sum_{a=1}^N|h_{i(a)}|^2\,\E_{-a}\frac{3\mu_{i(a)}}{S_{i(a)}},
+\end{equation}
+\phantomsection\label{nt:norm}%
+where $i(a)$ is the block of the coordinate $a$ and $\E_{-a}$ is the expectation for the $(N-1)\times N$ matrix obtained from $G$ by deleting row $a$, the $\mu_i$ being the block masses of its kernel line. To see it, expand the determinant along the column $-\alpha\M_hr$ and note that terms with different omitted rows $a$ are orthogonal, since each row of $G$ can be multiplied by a phase. For fixed $a$, the squared complementary minor is the Jacobian for the kernel line of the matrix without row $a$, the omitted constraint contributes the factor $(\pi S_i)^{-1}$, and the column contributes $\alpha^2|h_i|^2|r_a|^2$. Independent unitary rotations of the columns inside each block show that $|r_a|^2$ can be replaced by $\mu_i/W$. The identity holds with any function of the masses inside both sides.
+
+\section{Cycle minors}\label{sec:minors}
+
+\phantomsection\label{nt:cycle}
+The aim of this section is to compare the determinant of \cref{lem:coeff} with sums of positive terms indexed by integer currents. Here the blocks are also called sites of the cycle. Consider the expansion \eqref{coeff} with $b=0$ and $\ell=0$, with the forms $Q_i$ and additional forms $\theta_i\mu_i|v_i|^2$, $\theta_i\ge0$, and integrate it against the weight of \eqref{measure}, including the constant $\Gamma_{W,m}$. Denote the result by $\cA(\theta)$. It is a polynomial in $\theta=(\theta_1,\dots,\theta_m)$ without constant term, because the gradient forms $Q_i$ vanish on constant vectors. For a nonempty set $A\subset\Z/m\Z$ with $j=|A|$ let $\cA_A$ be the coefficient of $\prod_{i\in A}\theta_i$. With $\theta_i=\alpha^2|wh_i|^2/W$ one gets $\cA(\theta)/|w|^2\to L_0(h)$ as $w\to0$, that is,
+\[
+ L_0(h)=\sum_p|h_p|^2\,\frac{\alpha^2}{W}\,\cA_{\{p\}} .
+\]
+
+\phantomsection\label{nt:local}
+Let $\Delta_i=v_{i+1}-v_i$ and call $\{i,i+1\}$ the bond $i$. Since $Q_i$ is $\mu_i$ times a weighted variance with weights $e^{-y_{i-1}},1,e^{y_i}$, its matrix on $(\Delta_{i-1},\Delta_i)$ is $\mu_iF(y_{i-1},y_i)$, where
+\begin{equation}\label{local}
+ F(y,y')=\frac1{1+a+a'}\begin{pmatrix}a(1+a')&aa'\\ aa'&a'(1+a)\end{pmatrix},\qquad a=e^{-y},\ a'=e^{y'},
+\end{equation}
+with determinant $aa'/(1+a+a')$. \phantomsection\label{nt:holes}%
+The coordinates $v_i$, $i\in A$, and $\Delta_i$, $i\notin B$, where $B$ is a set of $j$ bonds, form a basis of $\C^m$ with transition determinant of modulus one if every path left after deleting the bonds of $B$ contains exactly one point of $A$, and they are dependent otherwise. We call such a pair $(A,B)$ alternating, and the bonds in $B$ holes.
+
+\phantomsection\label{nt:assign}
+An assignment $e$ for an alternating pair attaches every bond outside $B$ to one of its two endpoints; $E_i(e)$ is the set of bonds attached to $i$, and $D(e)=\prod_i\det[\mu_iF(y_{i-1},y_i)]_{E_i(e)}$ is the product of the corresponding principal minors, an empty minor being one. The contribution of $e$ is $D(e)\prod_{i\in A}\mu_i$, and it goes with the monomial $\prod_iz_i^{|E_i(e)|+\one_A(i)}$.
+
+\begin{proposition}\label{prop:cycle}
+The coefficient of $\prod_{i\in A}\theta_i$ in $\det\bigl(\sum_iz_i[Q_i+\theta_i\mu_i|v_i|^2]\bigr)$ is coefficientwise at most
+\begin{equation}\label{cross}
+ C^j\exp\bigl\{C\,\#\{i:|y_i|>1\}\bigr\}
+\end{equation}
+times the sum of the contributions of all assignments of all alternating pairs $(A,B)$. For $j=1$ it is coefficientwise at least the sum over those assignments in which the two bonds next to the hole are attached away from it.
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{nt:paths}
+Write each $Q_i$ as the sum of the squares of two linear forms in $(\Delta_{i-1},\Delta_i)$, the rows of a square root of $\mu_iF$. By Cauchy--Binet, the coefficient in question is a sum over choices of $\varsigma_i\in\{0,1,2\}$ gradient rows at each site, together with the evaluations at $A$, of squared $m\times m$ determinants. Expanding such a determinant over which bonds its rows use writes it as a signed sum over assignments with $|E_i(e)|=\varsigma_i$. Squaring and summing over the choice of rows at every site, again by Cauchy--Binet, the coefficient of $\prod_iz_i^{\varsigma_i+\one_A(i)}$ is
+\[
+ \prod_{i\in A}\mu_i\sum_{e,e'}\pm\prod_i\det\bigl[(\mu_iF(y_{i-1},y_i))_{E_i(e),E_i(e')}\bigr].
+\]
+The diagonal terms are the contributions $D(e)$. If $\varsigma_i=2$ both assignments use both bonds at $i$. If $\varsigma_i=1$ and they use different bonds, the factor is the off-diagonal entry, whose ratio to the geometric mean of the two diagonal ones is $\sqrt{aa'/((1+a)(1+a'))}\le1$, and at most a constant $q_0<1$ when $|y_{i-1}|,|y_i|\le1$. View the assignments on the incidence cycle of bonds and sites. The symmetric difference of $e$ and $e'$ is a union of paths joining holes of $e$ to holes of $e'$; a full cycle is impossible because $j\ge1$. Given $e$, each such path starts at one of its $j$ holes in one of two directions, and then continues in a unique way. Hence the sum over $e'$ of the products of the ratios is at most $(1+2\sum_{s\ge1}q_0^{s})^{j}$, with at most two factors $q_0$ lost for each $i$ with $|y_i|>1$. Using $2\sqrt{D(e)D(e')}\le D(e)+D(e')$ and the symmetry in $e,e'$ gives the upper bound.
+
+For $j=1$, let $e$ attach the two neighbouring bonds of its hole away from it. No path can start at that hole, so no other assignment with the same numbers $\varsigma_i$ is coupled to $e$. The coefficient is a Gram form, so it equals the sum of $D(e)$ over these assignments plus a nonnegative remainder.
+\end{proof}
+
+\phantomsection\label{nt:current}
+Both bounds are coefficientwise, so they survive multiplication by the transverse factor, which has nonnegative coefficients. We now multiply by it. For an assignment let $\tau_i=1$ if bond $i$ is attached to its right endpoint $i+1$, and $\tau_i=0$ otherwise, including at holes. There is a unique field $d_i\in\{0,1\}$ with $d_i-d_{i-1}=\one_A(i)-\one_B(i)$: going round the cycle, processing site $i$ before bond $i$, it switches on at each point of $A$ and off at each hole (\cref{fig:cycle}). The amplitude degree at site $i$ is $1+\tau_{i-1}-\tau_i+\one_A(i)-\one_B(i)$. Let $R_i$ and $L_i$ be the numbers of transverse columns of block $i$ choosing the right and the left neighbour, so that $D_i=n-R_i-L_i$. Block $i$ must supply $W$ rows in all, so
+\[
+ |E_i(e)|+\one_A(i)+R_{i-1}+D_i+L_{i+1}=W .
+\]
+Solving these relations round the cycle gives
+\begin{equation}\label{current}
+ R_i-L_{i+1}=k+d_i-\tau_i\qquad(1\le i\le m)
+\end{equation}
+for an integer $k$, and conversely \eqref{current} gives all the required degrees.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+ \def\rr{2.3}
+ \foreach \i in {1,2,3,7,8,9} {
+   \draw[line width=3.6pt] ({90-30*\i}:\rr) -- ({90-30*(\i+1)}:\rr);
+ }
+ \foreach \i in {0,1,2,3,5,6,7,8,9,11} {
+   \draw[thin] ({90-30*\i}:\rr) -- ({90-30*(\i+1)}:\rr);
+ }
+ \foreach \i in {4,10} {
+   \draw[thin,dashed] ({90-30*\i}:\rr) -- ({90-30*(\i+1)}:\rr);
+   \node at ({90-30*\i-15}:{\rr*1.19}) {\footnotesize hole};
+ }
+ \foreach \i/\tau in {0/1,1/1,2/0,3/0,5/1,6/0,7/1,8/1,9/0,11/0} {
+   \ifnum\tau=1
+     \draw[->,thick,black] ({90-30*\i-9}:{\rr*0.86}) -- ({90-30*\i-23}:{\rr*0.86});
+   \else
+     \draw[->,thick,black] ({90-30*\i-21}:{\rr*0.86}) -- ({90-30*\i-7}:{\rr*0.86});
+   \fi
+ }
+ \foreach \i in {0,...,11} {
+   \node[circle,draw,fill=white,inner sep=1.6pt] at ({90-30*\i}:\rr) {};
+   \node at ({90-30*\i}:{\rr*0.70}) {\scriptsize $\i$};
+ }
+ \foreach \i in {1,7} {
+   \node[circle,fill=black,inner sep=2.2pt] at ({90-30*\i}:\rr) {};
+   \node at ({90-30*\i}:{\rr*1.2}) {\footnotesize $A$};
+ }
+\end{tikzpicture}
+\caption{An alternating pair on a cycle of $12$ blocks: $A=\{1,7\}$ and holes $B=\{4,10\}$. The arrows point to the endpoint to which each remaining bond is attached. The field $d_i$ equals one on the thick bonds, from each point of $A$ up to the next hole.}
+\label{fig:cycle}
+\end{figure}
+
+\phantomsection\label{nt:density}
+It remains to write the masses in terms of the increments. From each attached bond extract $\sqrt{\mu_i\mu_{i+1}}$. What is left at site $i$ is $f_i$, the principal minor of $F(y_{i-1},y_i)$ on the attached bonds, times $e^{y_{i-1}/2}$ if the incoming bond $i-1$ is attached to $i$ and times $e^{-y_i/2}$ if the outgoing bond $i$ is. The extracted masses, the evaluations $\mu_i$, $i\in A$, and the factors $\mu_i^{-1}$ of \eqref{measure} combine by summation by parts into
+\begin{equation}\label{tilt}
+ \exp\Bigl\{-\sum_id_iy_i-\frac12\sum_{i\in B}y_i\Bigr\},
+\end{equation}
+and any constant $c_0$ may be added to all coefficients of the $y_i$ since $\sum_iy_i=0$. \phantomsection\label{nt:pn}%
+Moreover $\prod_i(\mu_i/S_i)^{W}=3^{-N}\prod_ie^{-WV(y_{i-1},y_i)}$ with
+\[
+ V(y,y')=\log\frac{1+e^{-y}+e^{y'}}{3}-\frac{y'-y}{3},\qquad p_n(r,l)=\frac{n!\,3^{-n}}{r!\,l!\,(n-r-l)!},
+\]
+where $p_n$, the multinomial probability of the transverse choices, is zero unless $r,l\ge0$ and $r+l\le n$. \phantomsection\label{nt:sum}%
+Hence, apart from factors common to all pairs $(A,B)$, the sum of the contributions for a fixed pair is
+\begin{equation}\label{joint}
+ \cS=\sum_{k,R,\tau}\ \int_{\sum y=0}\ \prod_{i=1}^m\Bigl[e^{-WV(y_{i-1},y_i)}\,f_i\,e^{a_iy_i}\,p_n\bigl(R_i,\,R_{i-1}-k-d_{i-1}+\tau_{i-1}\bigr)\Bigr]\prod_{i<m}dy_i,
+\end{equation}
+\phantomsection\label{nt:ai}%
+with $a_i=c_0-d_i-\one_B(i)/2$, where $\tau_i=0$ for $i\in B$. The change of variables from $(x_i)_{i<m}$ to $(y_i)_{i<m}$ has determinant one.
+
+\section{The transfer estimate}\label{sec:transfer}
+
+\phantomsection\label{nt:hstar}
+We estimate $\cS$ allowing the coefficients $a_i$ to carry further piecewise constant terms. By a jump we mean an index where $a_i\ne a_{i-1}$, and $\iota$ will bound the number of jumps. Let $b_W$ be the constant defined in \eqref{pressure} below and put
+\[
+ H_*=W^{-m}\exp\Bigl\{mb_W+\frac{3m}{16W}\Bigr\}\,t^{-1/2}.
+\]
+
+\begin{lemma}\label{lem:transfer}
+Let $(A,B)$ be alternating with $|B|=j$, let $|a_i|\le4$, and let $a$ have at most $\iota$ jumps. Then
+\begin{equation}\label{upper}
+ \cS\le C^{j+\iota+1}H_*\exp\Bigl\{\frac3{4W}\sum_i\bigl(a_i^2-\tfrac14\bigr)\Bigr\}.
+\end{equation}
+The bound holds with an extra factor $\exp(C'\#\{i:|y_i|>1\})$ inside the integral, for any fixed $C'$ and with $C$ depending on $C'$. The part of $\cS$ on which
+\begin{equation}\label{bad}
+ \max_i|y_i|>W^{-1/4}\qquad\text{or}\qquad\max_i\,|D_i-n/3|>W^{3/4}
+\end{equation}
+carries a further factor $e^{-c\sqrt W}$. Finally, if $j=1$, $a_i=\frac12-d_i-\one_B(i)/2$ and $|\sum_id_i-m/2|\le m/\sqrt t$, then the part of $\cS$ with the two bonds next to the hole attached away from it is at least $cH_*$.
+\end{lemma}
+
+\begin{proof}
+The sum $\cS$ is a trace of a product of one operator for each site. A limit operator describes it to leading order, and a reflection symmetry identifies the correction of order $1/W$, which is the term that matters over $m=tW$ sites. The upper bound then follows from norm estimates and the lower bound from the leading eigenvectors.
+
+\phantomsection\label{nt:kernel}
+\emph{Step 1: operators.} Ignore first the constraint $\sum y=0$. In a step from site $i-1$ to site $i$ put $\tilde y=\sqrt W\,y_{i-1}$, $\xi=(R_{i-1}-n/3)/\sqrt W$, $\sigma=\tau_{i-1}$, and define $\tilde y'$, $\xi'$, $\tau$ in the same way at $i$. Put $q=k+d_{i-1}$ and $a=a_i$. The step kernel
+\[
+ T_W(a,q):\quad e^{-WV}\,f\,e^{a\tilde y'/\sqrt W}\;W\,p_n\Bigl(\tfrac n3+\sqrt W\xi',\,\tfrac n3+\sqrt W\xi-q+\sigma\Bigr),
+\]
+with $V$ and $f=f_i$ evaluated at $(\tilde y,\tilde y')/\sqrt W$ and $(\sigma,\tau)$, acts on $L^2(\R^2\times\{0,1\})$, with $\xi$ on the grid of mesh $W^{-1/2}$ (functions on the grid are identified with step functions). The trace of the cyclic product of these operators is $W^m$ times the unconstrained sum at fixed $k$; the mesh factors of the two changes of variables cancel. At a hole and at its successor the spin $\tau_{i-1}$ or $\tau_i$ is restricted and one bond is missing from $f$; these are at most $2j$ exceptional factors. Away from them and between changes of $a_i$ or $d_i$ the factors form homogeneous runs, at most $C(j+\iota+1)$ of them.
+
+\phantomsection\label{nt:limit}
+\emph{Step 2: the limit operator.} Set $a=\sqrt W A_0$ and $q=\sqrt W Q_0$. Extend the factorials in $p_n$ by Gamma functions, with a smooth cutoff in each count that is one for nonnegative arguments and zero below $-1/2$, so that integer values are unchanged. Then, for $A_0$ near zero and $Q_0$ in a compact set, the kernel of $T_W$ and its first two derivatives in $(A_0,Q_0)$ converge in Hilbert--Schmidt norm, with error $O(W^{-1/2})$, to
+\begin{equation}\label{limitop}
+ e^{-(\tilde y^2+\tilde y'^2+\tilde y\tilde y')/9+A_0\tilde y'}\ \frac{3\sqrt3}{2\pi}\,e^{-\frac32[\xi'^2+(\xi-Q_0)^2+(\xi'+\xi-Q_0)^2]}\ F^0_{\sigma\tau},\qquad F^0=\begin{pmatrix}2/3&1\\1/3&2/3\end{pmatrix}.
+\end{equation}
+Indeed, $V\ge c\min(y^2+y'^2,|y|+|y'|)$ by its positive Hessian at zero, strict convexity and linear growth, and the minors of $F$ have logarithms with bounded first and second derivatives. For $|\tilde y|,|\tilde y'|,|\xi|,|\xi'|\le W^{1/20}$, Taylor's formula for $WV$ and Stirling's formula for the three factorials give the Gaussian in \eqref{limitop} with error $CW^{-1/2}$ times a polynomial times a Gaussian. Outside this region one uses
+\begin{equation}\label{entropy}
+ W\,p_n(R,L)\le C\exp\bigl\{-c\bigl((R-n/3)^2+(L-n/3)^2\bigr)/W\bigr\},
+\end{equation}
+which follows from Stirling's formula and the strict concavity of the entropy when all three counts exceed $n/6$, and from a crude exponential bound otherwise; the extension and its derivatives obey it up to polynomial factors. The exceptional kernels have bounded Hilbert--Schmidt norms and positive limits on their allowed spins. A fixed smooth even majorant, equal to one for $|y|\le1/2$ and to $e^{C'}$ for $|y|\ge1$, takes care of the extra factor and changes the homogeneous kernels negligibly.
+
+At $A_0=Q_0=0$ the operator \eqref{limitop} is the product of two symmetric Gaussian integral operators with positive kernels and of the matrix $F^0$, whose eigenvalues are $(2\pm\sqrt3)/3$. So its leading eigenvalue is positive, simple and separated in modulus from the rest of the spectrum. For general parameters, shifting $\tilde y$ by $3A_0/2$ and $\xi$ by $Q_0/2$ turns \eqref{limitop} into the operator at zero multiplied by $e^{3(A_0^2-Q_0^2)/4}$ and by a ratio of exponentials of linear functions of the two variables, which cancels in every trace of a power. Hence the nonzero spectrum is that at zero multiplied by $e^{3(A_0^2-Q_0^2)/4}$. Contour integrals of the resolvent around the leading eigenvalue and around the rest of the spectrum, together with the norm convergence and analytic perturbation theory \cite{Kato}, show that $T_W(a,q)$ has a simple leading eigenvalue $\lambda_W(a,q)>0$, that its powers are a rank-one projection times $\lambda_W^{s}$ up to $C(1-c)^s\lambda_W^s$, and that $\log\lambda_W$ and its first two derivatives converge with error $O(W^{-1/2})$.
+
+\phantomsection\label{nt:eigen}
+\emph{Step 3: the first correction.} Let $b_W=\log\lambda_W(0,0)$. Reversing the orientation of a homogeneous cycle exchanges left and right choices and complements the spin, and sends $(a,q)$ to $(-a,1-q)$ for integer $q$: the new current in \eqref{current} is minus the old one, and $V$ and $f$ transform under $(y,y')\mapsto(-y',-y)$ with the two bonds exchanged. This is an identity of unconstrained traces for every length, hence
+\[
+ \lambda_W(a,q)=\lambda_W(-a,1-q)\qquad(q\in\Z).
+\]
+By Step 2 the Hessian of $\log\lambda_W$ in $(a,q)$ equals $\diag(3/2,-3/2)/W+O(W^{-3/2})$ for bounded $a$ and $|q|\le K_0\sqrt W$, for any fixed $K_0$. The equality of the values at $(0,0)$ and $(0,1)$ then determines $\partial_q\log\lambda_W(0,0)$, the opposite values of $\partial_a$ at these two points together with the smallness of the mixed derivative determine $\partial_a\log\lambda_W(0,0)$ up to $O(W^{-3/2})$, and integrating the Hessian gives
+\begin{equation}\label{pressure}
+ \log\lambda_W(a,q)=b_W+\frac3{4W}\bigl(a^2-q(q-1)\bigr)+O\bigl((1+q^2)\,W^{-3/2}\bigr).
+\end{equation}
+
+\emph{Step 4: the unconstrained upper bound.} Take $|k|\le K_0\sqrt W$. The power bounds for the runs and the Hilbert--Schmidt bounds for the other factors show that the trace is at most $C^{j+\iota+1}\prod_i\lambda_W(a_i,k+d_{i-1})$. By \eqref{pressure} the errors add up to $O((1+k^2)\,t/\sqrt W)$, which is $o(1)$ for bounded $k$ by \eqref{range}. Here $q(q-1)\ge0$ for every integer $q$, and it is at least $ck^2$ for $q\in\{k,k+1\}$ and $|k|\ge2$. So the sum over $|k|\le K_0\sqrt W$ costs only a constant. If $|k|>K_0\sqrt W$, then by \eqref{current} the counts $R_i$ and $L_{i+1}$ differ by at least $|k|-1$; using half of \eqref{entropy} for the summation and half for this difference gives a bound $W^{-m}C^me^{-cmk^2/W}$, negligible after summation over $|k|\le n+2$ if $K_0$ is large. A single count with $|D_i-n/3|>W^{3/4}$ makes one factor of size $e^{-c\sqrt W}$ by \eqref{entropy}, and a single $|y_i|>W^{-1/4}$ does the same by the lower bound on $V$ (use a smooth majorant supported on $|y_i|>W^{-1/4}/2$). The union over $i$ costs $m$, which is absorbed.
+
+\phantomsection\label{nt:constraint}
+\emph{Step 5: the constraint.} Use the coordinates $s_0=\sum_iy_i$ and $(y_i-s_0/m)_{i<m}$; the Jacobian is one. For fixed discrete variables, the second derivative of the logarithm of the integrand in $s_0$ is bounded by $CW/m=C/t$. Integrating the tangent parabola below the exponent shows that the unconstrained integral in $s_0$ is at least $c\sqrt t$ times the value at $s_0=0$. For the sets in \eqref{bad} integrate only over an interval of length $\sqrt t$ on the favourable side of zero, which moves each $y_i$ by at most $\sqrt t/m=o(W^{-1/4})$. This proves \eqref{upper} and the statement on \eqref{bad}.
+
+\emph{Step 6: the lower bound.} Keep $k=0$. With $j=1$ there are two runs, of lengths $m/2+O(m/\sqrt t)$, with $q=1$ and $q=0$, besides boundedly many other factors. The rank-one projections of the runs and the positivity of the limiting kernels on the allowed spins bound the normalised trace from below, so by \eqref{pressure} the unconstrained sum is at least $cH_*\sqrt t$. Under the probability measure it defines, the upper bound with the additional uniform terms $\pm t^{-1/2}$ in all $a_i$, together with $\sum_ia_i=O(m/\sqrt t)$, gives $\E s_0^2\le Ct$. Integration by parts and the bound on the second derivative show that the derivative in $s_0$ of the log-density has second moment at most $C/t$. Hence with probability at least one half $|s_0|\le C\sqrt t$ and this derivative is at most $C/\sqrt t$ in modulus. On such points Taylor's formula compares the density with its value at $s_0=0$ up to a constant, and integrating over $|s_0|\le C\sqrt t$ gives the lower bound.
+\end{proof}
+
+\begin{lemma}\label{lem:gaps}
+\phantomsection\label{nt:dbar}
+For an alternating pair let $\hat d=m^{-1}\sum_id_i$. The contribution of the pair, including the factor \eqref{cross}, is at most $C^jH_*e^{-3t(\hat d-1/2)^2/4}$. Fix $A$ and all holes but one, say in every gap between consecutive points of $A$ but one. The sum over the remaining hole is at most $C^jH_*m/\sqrt t$. Both bounds gain $e^{-c\sqrt W}$ on the set \eqref{bad}. For $A=\{p\}$ the sum over all holes, with the bonds next to the hole attached away from it and without the factor \eqref{cross}, is at least $cH_*m/\sqrt t$.
+\end{lemma}
+
+\begin{proof}
+Take $c_0=\hat d$ in $a_i$. Since $d_i=0$ at holes and $d_i^2=d_i$,
+\[
+ \sum_i\bigl(a_i^2-\tfrac14\bigr)=-m\bigl(\hat d-\tfrac12\bigr)^2+j\bigl(\tfrac14-\hat d\bigr),
+\]
+and there are $O(j)$ jumps, so \cref{lem:transfer} gives the first bound, the factor $e^{O(j/W)}$ being absorbed into $C^j$. Label each gap by the point of $A$ where it starts; it consists of the bonds up to the next point of $A$. The contribution of a gap to $m\hat d$ is the number of bonds in it before its hole. So when the last hole moves, $m\hat d$ runs through consecutive integers, and
+\[
+ \sum_{v\in\Z}e^{-3t(v/m-1/2)^2/4}\le C(1+m/\sqrt t)\le C'm/\sqrt t .
+\]
+For $A=\{p\}$ at least $cm/\sqrt t$ of the $m$ holes have $|\hat d-1/2|\le t^{-1/2}$; for each of them apply the lower bound of \cref{lem:transfer} with $c_0=\frac12$.
+\end{proof}
+
+\section{One-line estimates}\label{sec:consequences}
+
+We now turn the transfer estimate into statements about eigenvalues: the density, the Palm expectation given one eigenvalue, and decay between distant blocks.
+
+\leavevmode\phantomsection\label{nt:nu}
+In this section the arrays $b$ and the radii $|w|$ are bounded by a fixed polynomial in $1+t$. Let $\nu_p$ be the measure on the masses given by the integral for $L_0(\one_{\{p\}})$, so that by \cref{sec:minors} the measure for $L_0(g)$ is $\sum_p|g_p|^2\nu_p$. We write $L_b(g;\cE)$ for the integral in \eqref{measure} restricted to an event $\cE$ of the masses, and $\eta_W=O_*(W^{-c})$ for positive errors, which may change from line to line.
+
+\begin{proposition}\label{prop:one}
+Uniformly for $\|g\|_\infty\le1$ and mass events $\cE$,
+\begin{align}
+ \nu_p(1)&=m^{-1}\bigl(1+O(W^{-1/4})\bigr),\label{mass}\\
+ \Bigl|L_b(g;\cE)-\sum_p|g_p|^2\nu_p(\cE)\Bigr|&\le\eta_W\sum_p|g_p|^2\nu_p(\cE)+e^{-W^c}.\label{marked}
+\end{align}
+\phantomsection\label{nt:rho}%
+Moreover, for $h=\one_I$ with an arc $I$, $\rho=|I|/m$ and $\beta=m^{-1}\sum_{i\in I}\overline{b_i}$,
+\begin{equation}\label{palm}
+ e^{-2\Reop(w\beta)}\,\frac{K_b(h,w)}{L_b(h)}\le e^{\rho|w|^2}\Bigl(1+\eta_W+C\sum_{s\ge1}\frac{(Ct\rho^2|w|^2)^s}{(s!)^2}\Bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Mass.} \Cref{prop:cycle,lem:gaps} show that the part of $\nu_p$ on the event $\max_i|y_i|>W^{-1/4}$ is smaller than the whole by $e^{-c\sqrt W}$, also after multiplication by $S_p/\mu_p=1+e^{-y_{p-1}}+e^{y_p}$, which only adds terms to the $a_i$. By \eqref{norm}, $\int S_p/(3\mu_p)\,d\nu_p=1/m$. Outside this event the integrand $S_p/(3\mu_p)$ is $1+O(W^{-1/4})$, and \eqref{mass} follows.
+
+\emph{Several evaluations.} Let $A\subset I$ have $j\ge2$ points. Order them along $I$ (cutting the cycle if $I$ is everything). Each of the $j-1$ gaps between consecutive points inside $I$ needs a hole, so these holes can be chosen in at most $\binom{|I|}{j-1}$ ways, and the sum over the remaining hole is bounded by \cref{lem:gaps}. Dividing by the lower bound for one evaluation, the coefficient $\cA_A$ is at most $C^j\binom{|I|}{j-1}$ times $\cA_{\{p\}}$. Set $\theta_i=\alpha^2|w|^2\one_I(i)/W$. Since $\alpha^2/W=3/(mW)$ and there are $\binom{|I|}{j}$ sets $A$, the total contribution of $j\ge2$ to $\cA(\theta)/|w|^2$, relative to $L_0(\one_I)$, is at most $C^j(t\rho^2|w|^2)^{j-1}/(j!\,(j-1)!)$. All these bounds keep the factor $e^{-c\sqrt W}$ on \eqref{bad}. The term $j=1$ is kept exactly, as $L_0(h)$.
+
+\phantomsection\label{nt:shifts}
+\emph{Shifts.} In \eqref{coeff}, keeping the own site in the variance gives $\mu_i|(Pv)_i-v_i|^2\le Q_i$. The form of block $i$ is therefore at most
+\[
+ (1+\kappa_i)Q_i+(1+W^{-1/8})\frac{\alpha^2\mu_i}{n_i}|wh_iv_i|^2,\qquad\kappa_i=(1+W^{1/8})\frac{\alpha^2|b_i|^2}{n_i}.
+\]
+By \cref{lem:coeff} this bound may be inserted in the determinant. Each $Q_i$ has rank two, so the cost is at most $\prod_i(1+\kappa_i)^2\le\exp\{C(1+W^{1/8})\|b\|_\infty^2(1/W+|\ell|/(mW))\}$, where $|\ell|=\sum_i\ell_i$. An evaluation at site $i$ costs $W/n_i$ compared with the centred one, which the factor $1-\ell_i/W$ in \eqref{ell} absorbs. For a lower bound on $L_b(g)$, take $h=g$ and use $|a-a'|^2\ge(1-W^{-1/8})|a'|^2-W^{1/8}|a|^2$ with $a=b_i((Pv)_i-v_i)$ and $a'=wg_iv_i$; for $|\ell|\le W^{1/8}$ this gives a lower bound with the factors $1-\kappa_i>0$ on $Q_i$ and $1-W^{-1/8}$ on the evaluations. After division by $|w|^2$ and $w\to0$ only one evaluation survives in both bounds.
+
+\emph{Allocations.} For $|\ell|\le W^{1/8}$ and outside \eqref{bad}, the factors $3^{\ell_i}(D_i)_{\ell_i}/(n)_{\ell_i}$ multiply to $1+O(W^{-1/8})$, and the factors $1-\ell_i/W$ not used by evaluations to $1+O(W^{-7/8})$. The exponential in \eqref{measure} is $\exp(-\sum_i|b_i|^2/m)(1+\eta_W)$, and summing $\prod_i(|c_i|^2/m)^{\ell_i}/\ell_i!$ gives $\exp(\sum_i|c_i|^2/m)$ up to a negligible tail. For $h=\one_I$ the product of the two is $\exp(2\Reop(w\beta)+\rho|w|^2)$, and it is one at $w=0$. On the discarded sets the falling-factorial multiplier is at most $3^{|\ell|}$. For $|\ell|>W^{1/8}$ the exponential series with this factor and the cost of the shifts has a tail at most $e^{-W^{1/9}}$, its parameter being polylogarithmic, and on \eqref{bad} the factor $e^{-c\sqrt W}$ absorbs any $\exp(C(1+t)^{C})$. For $j\ge2$ the factors $(1+W^{-1/8})^j$ go into $C^j$, and the whole series is bounded by $\exp(C(1+t)^{C})$. This gives \eqref{marked} and \eqref{palm}; in \eqref{palm} one uses that $\rho\ge1/m$, so that $L_b(h)$ is bounded below.
+\end{proof}
+
+\phantomsection\label{nt:border}
+For two directions $g$ and $h$ let $B_b(g,h)$ be the integral \eqref{measure} at $w=0$ with $|\det J|^2$ replaced by the modulus of the product of the two bordered determinants, with columns $-\alpha\M_gr$ and $-\alpha\M_hr$. Thus $B_b(g,g)=L_b(g)$.
+
+\begin{lemma}\label{lem:far}
+Let $\|g\|_\infty,\|h\|_\infty\le1$, and let the supports of $g$ and $h$ be at distance at least $\Ln$ in blocks. Then
+\begin{equation}\label{farbound}
+ B_b(g,h)\le C(1+t)^2e^{-c\Ln/W}+e^{-W^c}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:far}
+The bordered determinant is linear in its border column. Cutting the cycle into $O(1+t)$ groups of at most $W$ consecutive blocks, we may assume that $g$ and $h$ are each supported in one group, containing points $p'$ and $q'$ of the two supports. We claim that for every $p$ in the support of $g$,
+\[
+ \nu_p\bigl(x_{q'}\ge x_{p'}\bigr)\le Cm^{-1}e^{-c\Ln/W}.
+\]
+Holes with $|\hat d-1/2|>1/8$ contribute a proportion at most $C\sqrt t\,e^{-ct}$ by \cref{lem:transfer}, which suffices since $\Ln\le m=tW$. For the other holes take $c_0=1/2$. Let $l\le m/2$ be the length of the shorter path from $p$ to $q'$; then $l\ge\Ln$. On this path the signed sum of the coefficients $\frac12-d_i$ is at most $-l/4+O(1)$ in either direction, since at least the first $3m/8$ bonds carry $-\frac12$. Multiplying the integrand by $\exp(\gamma(x_{q'}-x_{p'}))$ with a small fixed $\gamma>0$ adds terms $\pm\gamma$ to the $a_i$ along the path, up to a correction on at most $W$ bonds, and changes $\sum_ia_i^2$ by at most $-\gamma l/2+\gamma^2l+O(W)$. So \cref{lem:transfer} bounds the integral with tilt $2\gamma$ by $CH_*e^{-cl/W}$. By Cauchy--Schwarz, the integral with tilt $\gamma$ is at most the geometric mean of this bound and of the bound $CH_*e^{-3t(\hat d-1/2)^2/4}$ of \cref{lem:gaps} without tilt. Summing over the holes and dividing by the lower bound for $\nu_p$ proves the claim, since $\nu_p(1)\le C/m$ by \eqref{mass}.
+
+Now split $B_b(g,h)$ on $\{x_{q'}\ge x_{p'}\}$ and its complement and apply Cauchy--Schwarz on each part. On the first part \eqref{marked} and the claim make $L_b(g;\cdot)$ small; on the second the same holds for $L_b(h;\cdot)$ by exchanging the roles of the two groups.
+\end{proof}
+
+\section{Invariance under block shifts}\label{sec:rotations}
+
+The point of this section is that shifting the blocks by small amounts does not change the local statistics.
+
+\phantomsection\label{nt:xd}
+Let $X_D$ be the block-diagonal part of $X$. We extend $L_b$ to a matrix direction, possibly random: $L_b(B)$ is the integral \eqref{measure} with border column $-\alpha Br$, the conditional law given $Yr=0$ being unchanged. An array $g$ and the block-scalar matrix $\M_g$ are identified.
+
+\begin{lemma}\label{lem:random}
+For $\|g\|_\infty\le1$,
+\[
+ L_b(\M_gX_D)+L_b(\M_gX_D^*)\le Cm .
+\]
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:cof}
+Use aligned coordinates and the basis of \cref{prop:oneline} with $v_m=0$. Let $C_{ia}$ be the cofactor of the border entry in row $a$ of block $i$, that is, the signed minor of the other $N-1$ columns omitting that row, and let $\cI$ denote the integration against the weight of \eqref{measure} and the conditional expectation, together with the factor $\alpha^2$ of the border. Since $\M_{\one_{\{i\}}}r=\sqrt{\mu_i}\,e_1$ in block $i$, \cref{prop:one} gives
+\begin{equation}\label{cof}
+ \cI\Bigl(\sum_i\mu_i|C_{i1}|^2\Bigr)=\sum_iL_b(\one_{\{i\}})\le C.
+\end{equation}
+
+\emph{The border $X_D$.} Apart from the factor $(3W)^{-1/2}$, the border entry in row $a$ of block $i$ is $g_i\sqrt{\mu_i}\,G_{ia,i1}$, with conditional second moment at most $C\mu_i$, and it is independent of the transverse entries of that row. Expand the transverse means and columns as in \cref{lem:coeff}; only $m$ rows are left for the gradients and the border. For a row with gradient output $U$ and border entry $Z\zeta$ use $\E|U+Z\zeta|^2\le(1+1/m)\E|U|^2+C(1+m)\mu_i|\zeta|^2$. The determinant contains exactly one pure border term, so before division by $3W$ one gets at most $Cm\,\cI\sum_{i,a}\mu_i|C_{ia}|^2$.
+
+\phantomsection\label{nt:barg}
+\emph{The border $X_D^*$.} Here the entry in row $a$ of block $i$ is $g_i\sqrt{\mu_i}\,\overline{G_{i1,ia}}$. For $a>1$ the variables $z_{ia}=G_{i1,ia}$ are independent standard complex Gaussians under the constraint. If $P_1,\dots,P_s$ are polynomials in independent standard complex Gaussians $z_1,\dots,z_s$, two Gaussian integrations by parts give
+\begin{equation}\label{barg}
+ \E\Bigl|\sum_j\overline{z_j}P_j\Bigr|^2=\sum_j\E|P_j|^2+\E\Bigl|\sum_j\partial_{z_j}P_j\Bigr|^2 .
+\end{equation}
+Apply this, conditionally on the other variables, to $P_{ia}=g_i\sqrt{\mu_i}\,C_{ia}$, $a>1$. The terms with $a=1$ cost at most $Cm$ before division, by Cauchy--Schwarz over the blocks, the independence of $C_{i1}$ from the omitted row, and \eqref{cof}.
+
+It remains to show that
+\begin{equation}\label{der}
+ \cI\sum_{i,a}\mu_i|C_{ia}|^2\le CW,\qquad\cI\sum_{i,a>1}\mu_i\bigl|\partial_{z_{ia}}C_{ia}\bigr|^2\le C .
+\end{equation}
+For the first, let $a>1$ and expand the transverse diagonal means in $\E|C_{ia}|^2$; this gives nonnegative terms indexed by sets of diagonal entries not containing $(i,a)$. In each term the row $(i,1)$ has the centred covariance plus the outer product of its gradient mean, which is at most $\alpha^2|b_i|^2Q_i$; removing it costs at most $1+\alpha^2|b_i|^2$. The centred row may then be relabelled $(i,a)$, which gives the same term for $C_{i1}$. Hence $\E|C_{ia}|^2\le(1+o(1))\E|C_{i1}|^2$, and \eqref{cof} applies. In $\partial_{z_{ia}}C_{ia}$ the row $(i,1)$ and the column $(i,a)$ are removed. For a fixed set of means, its squared expectation is the part of the relabelled centred minor in which one given row takes the column $(i,a)$. The $W-1-\ell_i$ remaining rows of the block are exchangeable and have independent centred entries in that column, and their contributions add without cross terms. So each is at most a fraction $1/(W-1-\ell_i)$ of the whole, which is $O(1/W)$ for $\ell_i<W/2$; the terms with $\ell_i\ge W/2$ are negligible by the tail estimate in the proof of \cref{prop:one}, which applies set by set. This proves \eqref{der}.
+
+By \eqref{barg}, \eqref{der} and Cauchy--Schwarz over the at most $N$ derivatives, the adjoint border costs $O(W+N+m)$ before division. Dividing by $3W$ gives the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:rotate}
+\phantomsection\label{nt:rotate}
+Let $0\le f\in C_c^\infty(\C)$, let $F(Z)=\exp\bigl(-\sum_{\lambda\in\spec Z}f(\sqrt N\lambda)\bigr)$, and let $\eps=N^{-1/2}$. For arrays $H$ with $\|H\|_\infty$ bounded by a fixed polynomial in $1+t$,
+\[
+ \bigl|\E F(X+\eps\M_H)-\E F(X)\bigr|=O_*(W^{-1/2}).
+\]
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{nt:ibp}
+Put $F_s=F(X+s\eps\M_H)$ for $0\le s\le1$. Shifting the Gaussian density,
+\[
+ \frac{d}{ds}\E F_s=6W\eps\,\Reop\sum_iH_i\,\E\sum_{a\in i}\overline{X_{aa}}\,F_s,
+\]
+where $a\in i$ means that $a$ is a coordinate of block $i$. For $a,b'\in i$ let
+\[
+ D_{ab'}=\sum_j\bigl(X_{b'j}\partial_{X_{aj}}-\overline{X_{aj}}\,\partial_{\overline{X_{b'j}}}\bigr),
+\]
+the sum over the columns $j$ in the common support of rows $a$ and $b'$; it generates a unitary rotation of the rows. Two Gaussian integrations by parts give
+\[
+ W\,\E\sum_{a\in i}\overline{X_{aa}}\,F_s=\sum_{a,b'\in i}\E\,\overline{X_{b'a}}\,D_{ab'}F_s .
+\]
+Almost every line in each real coordinate direction misses the set of matrices with a repeated eigenvalue, which has real codimension two, and the derivatives are integrable, as checked in the last paragraph of this proof, so the identity is valid.
+
+At a simple eigenvalue $u=\sqrt N\lambda$ of $\sqrt N(X+s\eps\M_H)$, with right and left kernel vectors $r$ and $l^*$, one has $Xr=\eps\M_br$ for $b_i=u-sH_i$. The derivative of $\lambda$ is the pairing $l^*(dX)r/(l^*r)$. In the contraction above the holomorphic part of $D_{ab'}$ therefore produces $l^*\M_{Hb}X_D^*r/(l^*r)$ times $-F_s\,\partial_uf(u)$, with $Hb=(H_ib_i)_i$, and the antiholomorphic part the complex conjugate of the same expression with $\M_{\overline{H}b}X_D$, times $-F_s\,\partial_{\overline{u}}f(u)$. The prefactors combine to a multiple of $\eps$ because $\eps\sqrt N=1$. By \cref{prop:oneline}, integrating the squared ratio $|l^*Br/(l^*r)|^2$ against the density of eigenvalues at $u$ gives $L_b(B)/\pi$, the squared Jacobian cancelling the denominator. So Cauchy--Schwarz, \cref{lem:random} and \cref{prop:one} on the support of $f$ bound the derivative in $s$ by $O_*(\eps\sqrt m)=O_*(W^{-1/2})$.
+
+For the integrability, only the terms with $a$ and $j$ in equal or adjacent blocks occur. After alignment such a matrix unit produces a column supported on block $i$ of norm at most $\sqrt{\mu_{i'}}$ with $i'\sim i$, and its squared minor expansion is at most a constant, depending on $N$, times $\mu_{i'}\sum_a|C_{ia}|^2$. In \eqref{der} this adds one factor $e^{\pm y}$, which is integrable by \cref{lem:transfer}; polynomial factors in the Gaussian entries are harmless. Integrating the derivative over $s$ finishes the proof.
+\end{proof}
+
+\section{Restriction to arcs and the Poisson limit}\label{sec:poisson}
+
+We cut the cycle into arcs, show that each arc alone contributes a small independent set of points, and add them up.
+
+\phantomsection\label{nt:arcs}
+Cut the cycle into $n_0=\lceil t^{7/8}\rceil$ arcs $I$ whose lengths differ by at most one, so that $\rho=|I|/m\asymp t^{-7/8}$, and set $M=t^6$. Let $\cZ_I$ be the set of roots $u$ of $\det(G-\alpha u\M_{\one_I})$, and for a locally finite point set $\cZ$ put $\cZ(f)=\sum_{u\in\cZ}f(u)$. \Cref{fig:arcs} illustrates the cut.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+ \foreach \k in {0,1,2} {
+   \pgfmathsetmacro{\x}{\k*9}
+   \fill[pattern=north east lines] (\x,0) rectangle ++(1.5,1);
+   \fill[pattern=dots] (\x+1.5,0) rectangle ++(5.5,1);
+   \fill[pattern=north east lines] (\x+7,0) rectangle ++(1.5,1);
+   \draw (\x,0) rectangle ++(8.5,1);
+   \node[fill=white,inner sep=1.5pt] at (\x+4.25,0.5) {\footnotesize core $I^\circ$};
+   \draw[<->] (\x,-0.45) -- node[below] {\footnotesize $\Ln$} ++(1.5,0);
+   \draw[<->] (\x,1.45) -- node[above] {\footnotesize arc $I$, shift $h_I$} ++(8.5,0);
+ }
+ \node at (27.2,0.5) {$\cdots$};
+\end{tikzpicture}
+\caption{The cycle cut into arcs. Each arc is shifted by its own uniform $h_I$. The rims of length $\Ln$, about $W\log t$ blocks, are a vanishing fraction of each arc, and the root sums of the cores are the same for the whole cycle and for the arc alone, up to a negligible error.}
+\label{fig:arcs}
+\end{figure}
+
+\subsection{One arc}
+\phantomsection\label{nt:palm}
+For $|u|\le3M$ the density of $\cZ_I$ at $u$ is $(1+O(\eta_W))\rho/\pi$ by \eqref{marked}. Let $\E^u$ be the Palm expectation given a root at $u$. Jensen's formula applied to $p(w)/(wp'(0))$, then concavity of the logarithm and \eqref{palm} on the circle $|w|=R\le M$, in which the harmonic linear term has mean zero, give
+\begin{equation}\label{jensen}
+ \E^u\sum_{v\in\cZ_I\setminus\{u\}}\log_+\frac{R^2}{|v-u|^2}\le\rho R^2+\log\Bigl(1+\eta_W+C\sum_{s\ge1}\frac{(Ct\rho^2R^2)^s}{(s!)^2}\Bigr).
+\end{equation}
+For fixed $R$ the right side is $O_R(\rho+t\rho^2+\eta_W)=o(1)$. Hence in a bounded window, translated by any vector of modulus at most $M$, the expected number of ordered pairs of points of $\cZ_I$ is $o(\rho)$. Since $\sum_{s\ge0}x^{2s}/(s!)^2\le e^{2x}$, for all $R\le M$ the right side is at most $\rho R^2+C\sqrt t\,\rho R+C$.
+
+\begin{lemma}\label{lem:disk}
+Uniformly for $|u|\le C$,
+\begin{equation}\label{disk}
+ \E\Bigl|\frac{\#\bigl(\cZ_I\cap B_M(u)\bigr)}{\rho M^2}-1\Bigr|^2=o(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:disk}
+Rescale by $M$ and give each point weight $h_0=1/(\rho M^2)$, which defines a random measure $\zeta$ with mean density $(1+O(\eta_W))/\pi$ on $B_3(0)$. Let $D$ be the unit disk about $u/M$, let $r_0=t^{-1}$, $r_1=t^{-2}$, $r_2=r_0+4r_1$, and let $\Lambda_r(x)=(\pi r^2)^{-1}\log_+(r^2/|x|^2)$. Using \eqref{jensen} with $R=r_2M$,
+\[
+ \E\iint_{x\in D,\,y\ne x}\Lambda_{r_2}(x-y)\,d\zeta(x)\,d\zeta(y)\le(1+o(1))\,\frac{|D|}{\pi^2}.
+\]
+Let $\mathfrak K$ be $\Lambda_{r_0}$ convolved twice with a smooth radial probability density $\psi_{r_1}$ supported in $B_{r_1}(0)$. Since $-\Delta\Lambda_{r}=4r^{-2}(\delta_0-\sigma_r)$, with $\sigma_r$ the uniform probability on the circle of radius $r$, the Fourier transform of $\Lambda_r$ is nonnegative, and so $\mathfrak K$ is positive definite. It has integral one, $\mathfrak K(0)\le Cr_0^{-2}(1+\log(r_0/r_1))$, and $\mathfrak K(x)\le(r_2/r_0)^2\Lambda_{r_2}(x)$ for $x\ne0$: inside $|x|<r_0-2r_1$ by superharmonicity, and in the outer collar because $r_0/(|x|-2r_1)\le r_2/|x|$ for large $t$. Let $\lambda_0=d^2x/\pi$. The smoothing is needed because $\Lambda_r$ is infinite at the origin, while every point of $\zeta$ contributes a diagonal term. The expected squared norm of $\one_D(\zeta-\lambda_0)$ in the positive form with kernel $\mathfrak K$ is $o(1)$: the off-diagonal part of the $\zeta$ term is at most $(1+o(1))|D|/\pi^2$, the diagonal part is $O(h_0\mathfrak K(0))=o(1)$, and both the deterministic term and the cross term are $(|D|+O(r_0))/\pi^2$ up to $o(1)$. Now pair $\one_D(\zeta-\lambda_0)$ in this form with Lebesgue measure on the $r_2$-neighbourhood of $D$. Its convolution with $\mathfrak K$ equals one on $D$, and its squared norm is at most its area. Cauchy--Schwarz gives $\E|\zeta(D)-|D|/\pi|^2=o(1)$, which is \eqref{disk} since $|D|=\pi$.
+\end{proof}
+
+\subsection{The core of an arc}
+\phantomsection\label{nt:core}
+For a block array $H$ with $\|H\|_\infty\le M$ and a set $U$ of blocks let $\cZ_{U,H}$ be the set of roots of $\det[G+\alpha\M_{(H-u)\one_U}]$. For $\eta$ supported in $U$ let $\Phi^U_\eta(f)$ be the sum of $f(u)\,\partial_\sigma u$ over these roots, where $\partial_\sigma u$ is the derivative of the root when $\alpha\sigma\M_\eta$ is added. Thus $\Phi^U_{\one_U}(f)=\cZ_{U,H}(f)$. When $U$ is the whole cycle we write ``all''.
+
+\begin{lemma}\label{lem:core}
+Let $f\in C_c^\infty(\C)$, let $\|\eta\|_\infty\le1$ with $\eta$ supported in an arc $I$ at distance at least $\Ln$ from its complement, and let $J\ge2$ be polynomially bounded in $1+t$. Then
+\begin{equation}\label{core}
+ \E\bigl|\Phi^{\rm all}_\eta(f)-\Phi^I_\eta(f)\bigr|\le C_f\bigl[J^{-1}+(1+M)(1+\log J)\,\omega(\Ln)\bigr],
+\end{equation}
+where $\omega(\Ln)=C(1+t)^2e^{-c\Ln/W}+e^{-W^c}$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:interp}
+Interpolate with $g_s=1-s\one_{I^c}$, $s\in\C$, and put $P=\det[G+\alpha\M_{(H-u)g_s+\sigma\eta}]$, $\chi_\sigma=-P_\sigma/P_u$, $\chi_s=-P_s/P_u$ at $\sigma=0$, with subscripts for partial derivatives. The trace $\Phi(s)=\sum\chi_\sigma f(u)$ over the roots of $P(\cdot,s,0)$ equals $\Phi^{\rm all}_\eta(f)$ at $s=0$ and $\Phi^I_\eta(f)$ at $s=1$, and in distributions
+\begin{equation}\label{dertrace}
+ \partial_{\overline{s}}\Phi(s)=\sum\chi_\sigma\,\overline{\chi_s}\;\partial_{\overline{u}}f(u).
+\end{equation}
+To verify \eqref{dertrace} at exceptional parameters, note that $P_\sigma/P$ is almost surely locally integrable in $(s,u)$: it is a sum of diagonal resolvent entries, and conditioning on the corresponding Gaussian diagonal entry bounds the first moment of each. For fixed $s$, partial fractions in $u$ give $\Phi(s)=\pi^{-1}\int(P_\sigma/P)\,\partial_{\overline{u}}f\,d^2u$; for fixed $u$, differentiation in $\overline{s}$ produces point masses $\pi P_\sigma/P_s$ at the roots in $s$. Changing variables from $u$ to $s$ along the sheets of the zero set, with area factor $|P_s/P_u|^2$, gives \eqref{dertrace}. No component of the zero set is of the form $\{s=s_1\}$, since the leading coefficient in $u$ is a nonzero multiple of $(1-s)^{W|I^c|}$, and at $s=1$ the inactive principal minor is almost surely nonzero; components with $u$ constant have $\chi_s=0$ and contribute nothing.
+
+In the Kac--Rice formula for the right side of \eqref{dertrace} the Jacobian $|P_u|^2$ cancels both denominators, leaving $B_b$ with the directions $\eta$ and $(H-u)\one_{I^c}$. For $|s|\le2J$ the array $b$ is polynomially bounded, so \cref{lem:far} gives $\E\sum|\chi_\sigma\overline{\chi_s}\,\partial_{\overline{u}}f(u)|\le C_f(1+M)\,\omega(\Ln)$. In the same way $\E|\Phi(s)|\le C_f(1+|s|\,\omega(\Ln))$, using $g_s=\one_I+(1-s)\one_{I^c}$ for the second direction. Apply the Cauchy--Pompeiu formula to the difference of the values at $0$ and $1$ with a smooth cutoff equal to one for $|s|\le J$ and vanishing for $|s|\ge2J$, with gradient $O(1/J)$. The difference of the two Cauchy kernels has modulus $1/(|s|\,|s-1|)$, whose integral over $|s|\le2J$ is $O(1+\log J)$, and over the annulus where the cutoff varies is $O(1)$. This gives \eqref{core}; mollification near $0$ and $1$ justifies the formula there.
+\end{proof}
+
+\subsection{Superposition}
+\begin{proof}[Proof of \cref{thm:main}]
+\phantomsection\label{nt:super}%
+Let $\Ln=\lceil C_{\Ln}W\log t\rceil$ with a large constant $C_{\Ln}$, and let $J=t^{10}$. Removing $\Ln$ blocks from each end of an arc $I$ leaves its core $I^\circ$; the two removed pieces form the rim. This is possible since $\Ln/(m\rho)\to0$. For both the full cycle and the arc, the root sum weighted by the rim has $\E|\Phi_{\one_{\rm rim}}(f)|\le C_f(\Ln/m+\omega(\Ln))$: by the Kac--Rice formula it is an integral of $B_b$ with the rim as one direction, one restricts the other direction to the $\Ln$-neighbourhood of the rim and uses \eqref{marked} with Cauchy--Schwarz, and \cref{lem:far} handles the rest. Summing \eqref{core} with $\eta=\one_{I^\circ}$ over the $n_0$ arcs and using linearity in $\eta$,
+\[
+ \E\Bigl|\cZ_{{\rm all},H}(f)-\sum_I\cZ_{I,H_I}(f)\Bigr|=o(1)
+\]
+uniformly over the arrays $H$ equal to a constant $h_I$ on each arc $I$, with $|h_I|\le M$, because $n_0\Ln/m\to0$ and $C_{\Ln}$ can be taken large enough to beat every power of $t$; here $\cZ_{I,H_I}=\cZ_I+h_I$.
+
+\phantomsection\label{nt:random}%
+Now choose the $h_I$ independently and uniformly in $B_M(0)$, independently of $G$. Given $G$, the sets $\cZ_I+h_I$ are independent, with mean densities $f_I(u)=\#(\cZ_I\cap B_M(u))/(\pi M^2)$. Let $D\subset\C$ be a bounded disk. By \cref{lem:disk} and $\sum_I\rho=1$,
+\[
+ \E\int_D\Bigl|\sum_If_I-\frac1\pi\Bigr|\,d^2u=o(1),\qquad\sum_I\E\Bigl(\int_Df_I\,d^2u\Bigr)^2=O(\max_I|I|/m)=o(1).
+\]
+The expected number of points in $D$ coming from arcs that place at least two points there is $o(1)$, by the bound on ordered pairs averaged over the shift. \phantomsection\label{nt:occupy}%
+Let $0\le f\in C_c^\infty(D)$. Given $G$, $\E[e^{-\sum_I\cZ_{I,H_I}(f)}\mid G]=\prod_I(1-p_I)$ with $p_I=\E[1-e^{-(\cZ_I+h_I)(f)}\mid G]\le\int_Df_I$. This product differs from $\exp(-\sum_Ip_I)$ by at most $\sum_Ip_I^2$, and $\sum_Ip_I$ differs in $L^1$ from $\int(1-e^{-f})\,d^2u/\pi$ by $o(1)$, since $p_I$ and $\int(1-e^{-f})f_I$ agree except on configurations with two points. Hence
+\[
+ \E\,e^{-\sum_I\cZ_{I,H_I}(f)}\to\exp\Bigl(-\int_{\C}\bigl(1-e^{-f(u)}\bigr)\frac{d^2u}{\pi}\Bigr).
+\]
+Since $x\mapsto e^{-x}$ is $1$-Lipschitz on $[0,\infty)$, the same limit holds for $\cZ_{{\rm all},H}$, which is $\sqrt N\spec(X+\eps\M_H)$, and by \cref{prop:rotate}, applied for each value of $H$, it holds for $\sqrt N\spec X$.
+
+The expected number of points of $\sqrt N\spec X$ in bounded sets is bounded by \eqref{marked}, so uniform approximation extends the convergence to all nonnegative $f\in C_c(\C)$, and Laplace functionals determine vague convergence in distribution \cite[Chapter~4]{Kallenberg}. Thus $\sqrt N\spec X$ converges to $\PPP(\pi^{-1}d^2u)$. Dividing the coordinates by $\sqrt\pi$ gives unit intensity.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+\paragraph{Other spectral points.} Is it true that for every $z$ with $0<|z|<1$ and every sequence with $W\to\infty$ and $W=o(\sqrt N)$ the rescaled eigenvalues $\sqrt{N/\pi}\,(\lambda-z)$ converge to $\PPP(d^2u)$? The argument above stops at \cref{lem:transfer}: the shift $b_i\equiv\sqrt N z$ is not polynomially bounded in $t$, the weight in \eqref{measure} is then no longer a perturbation of the weight at $b=0$, and the reflection identity used for \eqref{pressure} would have to be replaced.
+
+\paragraph{Open chains.} Delete the two corner blocks of $X$. Does \cref{thm:main} still hold? The rotation invariance behind \eqref{norm} survives, but the cycle structure of \cref{prop:cycle} and the zero-sum constraint on the increments $y_i$ are lost, and the variance profile is no longer stochastic at the two ends.
+
+\paragraph{Real entries.} Does the analogue of \cref{thm:main} hold, away from the real axis and on it, for real Gaussian entries? \Cref{prop:oneline} uses one complex linear constraint per row, and \eqref{barg} and \cref{prop:rotate} use circular symmetry, so neither step carries over to real matrices as it stands.
+
+\paragraph{Localization length.} Let $r$ be the kernel line of an eigenvalue near zero and $t\to\infty$. Han proved that a proportion $1-\eps$ of the mass of $r$ lies, with probability at least $1-\eps$, on $C\eps^{-4}W(W+1)$ consecutive coordinates~\cite[Theorem~1.2]{Han}, and obtained exponential envelopes on the same scale with a prefactor that is a power of $N$~\cite[Corollary~4.8]{Han}. Can this prefactor be replaced by a tight one, so that the block masses decay at a rate of order $1/W$ away from their maximum?
+
+\section*{Code and data availability}
+The proof uses no computation. The source of this paper, the programs \texttt{sim.py} and \texttt{figures.py} behind \cref{fig:points,fig:pairs}, and the sampled eigenvalues are at \url{https://github.com/yspennstate/poisson-statistics-gaussian-block-band-matrices}. The research project in which this work was done uses Math Brain (\url{https://github.com/yspennstate/math-brain-public}).
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), in a research project that uses Math Brain~\cite{MathBrainRepo} and the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. The author thanks Yi Han, whose paper~\cite{Han} raises the question treated here.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the project, its goals and its list of problems, from which the question of~\cite{Han} on the direct Poisson limit was taken, and directed the work of the agents. Results known before this work include the Poisson limit under $W(\log N)^{3/2}=o(\sqrt N)$ and the statistics at and above the threshold~\cite{Han}; \cref{thm:main} and the estimates behind it (\cref{lem:transfer,prop:one,prop:rotate}) are the contribution of this paper; the reduction uses \cite[Theorem~1.5]{Han}, and the arguments with arcs and disks follow \cite{Han}.
+Two agents had separate roles. An OpenAI Codex agent developed a first proof and wrote it out. A Claude (Anthropic) agent (Claude Sonnet 5.6) read that proof as a hostile referee and derived every step again, compared the statements taken from~\cite{Han} with that paper, searched the literature, ran the simulations, drew the figures, compared the bibliography with the records of arXiv and Crossref, and drafted the manuscript.
+All statements of this paper are proved above. The simulations in \cref{fig:pairs} illustrate \cref{thm:main} and enter no proof. No proof assistant was used. The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem[AW]{AW} J.-M.~Aza\"is and M.~Wschebor, \emph{Level sets and extrema of random processes and fields}, Wiley, 2009. \url{https://doi.org/10.1002/9780470434642}.
+\bibitem[BH]{BH} B.~Brodie and P.~D.~Hislop, \emph{The density of states and local eigenvalue statistics for random band matrices of fixed width}, arXiv:2008.13167 (2020).
+\bibitem[FM]{FM} Y.~V.~Fyodorov and A.~D.~Mirlin, \emph{Scaling properties of localization in random band matrices: a $\sigma$-model approach}, Phys. Rev. Lett. \textbf{67} (1991), 2405--2409. \url{https://doi.org/10.1103/PhysRevLett.67.2405}.
+\bibitem[FZ]{FZ} J.~Fan and G.~Zou, \emph{Poisson statistics of one-dimensional random band matrices}, arXiv:2609.23389 (2026).
+\bibitem[Gin]{Ginibre} J.~Ginibre, \emph{Statistical ensembles of complex, quaternion, and real matrices}, J. Math. Phys. \textbf{6} (1965), 440--449. \url{https://doi.org/10.1063/1.1704292}.
+\bibitem[Han]{Han} Y.~Han, \emph{Poisson and Ginibre statistics for non-Hermitian Gaussian block band matrices}, arXiv:2612.04018v2 (2026).
+\bibitem[H1]{HanProfile} Y.~Han, \emph{The circular law for random band matrices with arbitrary doubly stochastic variance profiles}, arXiv:2410.16457 (2024).
+\bibitem[H2]{HanCircular} Y.~Han, \emph{The circular law for non-Hermitian random band matrices: optimal bandwidth, periodic profile and discrete law}, arXiv:2609.01295 (2026).
+\bibitem[HK]{HK} P.~D.~Hislop and M.~Krishna, \emph{On the local eigenvalue statistics for random band matrices in the localization regime}, J. Stat. Phys. \textbf{187} (2022), article 26. \url{https://doi.org/10.1007/s10955-022-02923-5}.
+\bibitem[JJLO]{JJLO} V.~Jain, I.~Jana, K.~Luh and S.~O'Rourke, \emph{Circular law for random block band matrices with genuinely sublinear bandwidth}, J. Math. Phys. \textbf{62} (2021), 083306. \url{https://doi.org/10.1063/5.0042590}.
+\bibitem[Kal]{Kallenberg} O.~Kallenberg, \emph{Random measures, theory and applications}, Springer, 2017. \url{https://doi.org/10.1007/978-3-319-41598-7}.
+\bibitem[Kat]{Kato} T.~Kato, \emph{Perturbation theory for linear operators}, Springer, 1995. \url{https://doi.org/10.1007/978-3-642-66282-9}.
+\bibitem[SSd]{SSdos} M.~Shcherbina and T.~Shcherbina, \emph{Transfer matrix approach to 1d random band matrices: density of states}, J. Stat. Phys. \textbf{164} (2016), 1233--1260. \url{https://doi.org/10.1007/s10955-016-1593-x}.
+\bibitem[SS1]{SS1} M.~Shcherbina and T.~Shcherbina, \emph{Characteristic polynomials of non-Hermitian random band matrices}, arXiv:2510.04255 (2025).
+\bibitem[SS2]{SS2} M.~Shcherbina and T.~Shcherbina, \emph{Characteristic polynomials of non-Hermitian random band matrices near the threshold}, arXiv:2604.15355 (2026).
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.45\textwidth} >{\raggedright\arraybackslash}p{0.11\textwidth} >{\raggedright\arraybackslash}p{0.17\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+$m$, $W$, $N$ & Number of blocks, block size, matrix size $N=mW$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:model]{p.~\pageref*{nt:model}}} \\
+$\Z/m\Z$ & Cycle indexing the blocks & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:model]{p.~\pageref*{nt:model}}} \\
+$X$ & The periodic Gaussian block band matrix & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:model]{p.~\pageref*{nt:model}}} \\
+$\spec X$ & Set of eigenvalues of $X$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:model]{p.~\pageref*{nt:model}}} \\
+$d^2u$ & Planar Lebesgue measure & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:model]{p.~\pageref*{nt:model}}} \\
+$\PPP(c\,d^2u)$ & Poisson point process of intensity $c$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:model]{p.~\pageref*{nt:model}}} \\
+$t$ & The ratio $N/W^2=m/W$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:model]{p.~\pageref*{nt:model}}} \\
+$\E$, $\C$, $\R$, $\Z$ & Expectation and the complex, real and integer numbers & \mbox{\cref{sec:reduction}} & Sec.~\ref*{sec:reduction}, \mbox{\hyperref[nt:conventions]{p.~\pageref*{nt:conventions}}} \\
+$o(\cdot)$, $O(\cdot)$, $\delta_x$, $\diag$, $I_W$ & Order symbols, point mass, diagonal and identity matrices & \mbox{\cref{sec:reduction}} & Sec.~\ref*{sec:reduction}, \mbox{\hyperref[nt:conventions]{p.~\pageref*{nt:conventions}}} \\
+$z$ & Point of the unit disk & \mbox{\cref{sec:reduction}} & Sec.~\ref*{sec:reduction}, \mbox{\hyperref[nt:conventions]{p.~\pageref*{nt:conventions}}} \\
+$\tau$ (introduction) & Limit of $N/W^2$ in the crossover regime & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:han]{p.~\pageref*{nt:han}}} \\
+$r$ (\cref{fig:pairs}) & Distance between two rescaled eigenvalues & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:figr]{p.~\pageref*{nt:figr}}} \\
+$u$, $\lambda$ & Rescaled eigenvalue $u=\sqrt N\lambda$ & \mbox{\cref{sec:reduction}} & Sec.~\ref*{sec:reduction}, \mbox{\hyperref[nt:scale]{p.~\pageref*{nt:scale}}} \\
+$C_0$ & Constant in the polylogarithmic window for $t$ & \mbox{\cref{sec:reduction}} & Sec.~\ref*{sec:reduction}, \mbox{\hyperref[nt:scale]{p.~\pageref*{nt:scale}}} \\
+$c$, $C$ & Positive constants & \mbox{\cref{sec:reduction}} & Sec.~\ref*{sec:reduction}, \mbox{\hyperref[nt:conventions]{p.~\pageref*{nt:conventions}}} \\
+$O_*(W^{-c})$ & Bound by $C(1+t)^CW^{-c}$ & \mbox{\cref{sec:reduction}} & Sec.~\ref*{sec:reduction}, \mbox{\hyperref[nt:conventions]{p.~\pageref*{nt:conventions}}} \\
+$B_R(u)$ & Open disk of radius $R$ about $u$ & \mbox{\cref{sec:reduction}} & Sec.~\ref*{sec:reduction}, \mbox{\hyperref[nt:conventions]{p.~\pageref*{nt:conventions}}} \\
+$b$, $\M_b$ & Block array and the block-scalar matrix it defines & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:shift]{p.~\pageref*{nt:shift}}} \\
+$G$, $\alpha$, $Y$ & Normalised matrix, constant $\sqrt{3/m}$, shifted matrix & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:shift]{p.~\pageref*{nt:shift}}} \\
+$h$, $p(w)$ & Direction array and the determinant along it & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:pencil]{p.~\pageref*{nt:pencil}}} \\
+$I$, $\one_I$ & Arc of consecutive blocks and its indicator & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:pencil]{p.~\pageref*{nt:pencil}}} \\
+$L_b(h)$, $K_b(h,w)$ & Root density times $\pi$ and the Palm kernel & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:pencil]{p.~\pageref*{nt:pencil}}} \\
+$\E^0$ & Expectation under the Palm measure of a root at zero & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:pencil]{p.~\pageref*{nt:pencil}}} \\
+$r$, $r_i$ & Kernel vector and its block components & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:masses]{p.~\pageref*{nt:masses}}} \\
+$\mu_i$, $x_i$, $y_i$ & Block masses, their logarithms and increments & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:masses]{p.~\pageref*{nt:masses}}} \\
+$S_i$, $P_{ij}$, $j\sim i$ & Neighbourhood mass, weights and neighbours & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:masses]{p.~\pageref*{nt:masses}}} \\
+$i$, $j$, $e_1$ & Block indices and the first basis vector & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:masses]{p.~\pageref*{nt:masses}}} \\
+$v$, $(Pv)_i$ & Amplitude variation and its weighted neighbour mean & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:forms]{p.~\pageref*{nt:forms}}} \\
+$Q_i(v)$, $c_i$ & Conditional variance form and the shift $b_i+wh_i$ & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:forms]{p.~\pageref*{nt:forms}}} \\
+$M_w$, $\E_{Yr=0}$, $\Gamma_{W,m}$ & Matrix in the adapted basis, conditional expectation, constant & \mbox{\cref{sec:oneline}} & Prop.~\ref*{nt:oneline}, \mbox{\hyperref[nt:oneline]{p.~\pageref*{nt:oneline}}} \\
+$R$, $J_r$, $J$ & Total mass and the two Jacobian matrices in the proof of the one-line formula & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:kr]{p.~\pageref*{nt:kr}}} \\
+$\mathbb P^{N-1}$, $p_{Yr}$, $r^{\perp}$, $dr$ & Projective space, density of $Yr$, orthogonal complement and volume element & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:kr]{p.~\pageref*{nt:kr}}} \\
+$z_i$, $Z_i$, $[z^{n}]$ & Commuting variables, their neighbour sums, coefficient extraction & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:coeff]{p.~\pageref*{nt:coeff}}} \\
+$\ell_i$, $n_i$ & Number of chosen diagonal means and of remaining rows & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:coeff]{p.~\pageref*{nt:coeff}}} \\
+$n$, $D_i$, $(D_i)_{\ell_i}$ & Number $W-1$ of choices, number of self-choices, falling factorial & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:alloc]{p.~\pageref*{nt:alloc}}} \\
+$\Sigma_0$, $\Sigma_1$ & Common and rank-one parts of the second moments of the rows & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:sigma]{p.~\pageref*{nt:sigma}}} \\
+$a$, $i(a)$ & Coordinate index and its block & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:norm]{p.~\pageref*{nt:norm}}} \\
+$\E_{-a}$ & Expectation with row $a$ deleted & \mbox{\cref{sec:oneline}} & Sec.~\ref*{sec:oneline}, \mbox{\hyperref[nt:norm]{p.~\pageref*{nt:norm}}} \\
+$\theta_i$, $\cA(\theta)$ & Extra weights and the integrated coefficient polynomial & \mbox{\cref{sec:minors}} & Sec.~\ref*{sec:minors}, \mbox{\hyperref[nt:cycle]{p.~\pageref*{nt:cycle}}} \\
+$A$, $j$, $\cA_A$ & Set of evaluations, its size, the corresponding coefficient & \mbox{\cref{sec:minors}} & Sec.~\ref*{sec:minors}, \mbox{\hyperref[nt:cycle]{p.~\pageref*{nt:cycle}}} \\
+$\Delta_i$, $B$ & Difference $v_{i+1}-v_i$ and the set of holes & \mbox{\cref{sec:minors}} & Sec.~\ref*{sec:minors}, \mbox{\hyperref[nt:local]{p.~\pageref*{nt:local}}}, \mbox{\hyperref[nt:holes]{p.~\pageref*{nt:holes}}} \\
+$F(y,y')$, $a$, $a'$ & Local matrix of the gradient form and its two weights & \mbox{\cref{sec:minors}} & Sec.~\ref*{sec:minors}, \mbox{\hyperref[nt:local]{p.~\pageref*{nt:local}}} \\
+$e$, $E_i(e)$, $D(e)$ & Assignment of bonds, bonds at a site, product of minors & \mbox{\cref{sec:minors}} & Sec.~\ref*{sec:minors}, \mbox{\hyperref[nt:assign]{p.~\pageref*{nt:assign}}} \\
+$\varsigma_i$, $q_0$ & Number of gradient rows at a site; a ratio bound below one & \mbox{\cref{sec:minors}} & Sec.~\ref*{sec:minors}, \mbox{\hyperref[nt:paths]{p.~\pageref*{nt:paths}}} \\
+$\tau_i$, $d_i$ & Spin of a bond and the field switching at evaluations and holes & \mbox{\cref{sec:minors}} & Sec.~\ref*{sec:minors}, \mbox{\hyperref[nt:current]{p.~\pageref*{nt:current}}} \\
+$R_i$, $L_i$, $k$ & Transverse choices to the right and left, and the current & \mbox{\cref{sec:minors}} & Sec.~\ref*{sec:minors}, \mbox{\hyperref[nt:current]{p.~\pageref*{nt:current}}} \\
+$f_i$, $V(y,y')$ & Local minor factor and local potential & \mbox{\cref{sec:minors}} & Sec.~\ref*{sec:minors}, \mbox{\hyperref[nt:density]{p.~\pageref*{nt:density}}}, \mbox{\hyperref[nt:pn]{p.~\pageref*{nt:pn}}} \\
+$p_n(r,l)$ & Multinomial probability of the transverse choices & \mbox{\cref{sec:minors}} & Sec.~\ref*{sec:minors}, \mbox{\hyperref[nt:pn]{p.~\pageref*{nt:pn}}} \\
+$\cS$, $a_i$, $c_0$ & Sum over currents, tilt coefficients and a free constant & \mbox{\cref{sec:minors}} & Sec.~\ref*{sec:minors}, \mbox{\hyperref[nt:sum]{p.~\pageref*{nt:sum}}}, \mbox{\hyperref[nt:ai]{p.~\pageref*{nt:ai}}} \\
+$H_*$, $\iota$ & Reference size and number of jumps & \mbox{\cref{sec:transfer}} & Sec.~\ref*{sec:transfer}, \mbox{\hyperref[nt:hstar]{p.~\pageref*{nt:hstar}}} \\
+$\tilde y$, $\xi$, $\sigma$ & Scaled increment, scaled count, spin & \mbox{\cref{sec:transfer}} & Sec.~\ref*{sec:transfer}, \mbox{\hyperref[nt:kernel]{p.~\pageref*{nt:kernel}}} \\
+$q$, $T_W(a,q)$ & Current seen by a step and the step operator & \mbox{\cref{sec:transfer}} & Sec.~\ref*{sec:transfer}, \mbox{\hyperref[nt:kernel]{p.~\pageref*{nt:kernel}}} \\
+$A_0$, $Q_0$, $F^0$ & Scaled tilt, scaled current, limiting spin matrix & \mbox{\cref{sec:transfer}} & Sec.~\ref*{sec:transfer}, \mbox{\hyperref[nt:limit]{p.~\pageref*{nt:limit}}} \\
+$b_W$, $\lambda_W(a,q)$ & Logarithm of the leading eigenvalue at zero, leading eigenvalue & \mbox{\cref{sec:transfer}} & Sec.~\ref*{sec:transfer}, \mbox{\hyperref[nt:eigen]{p.~\pageref*{nt:eigen}}} \\
+$K_0$ & Constant in the range of small currents & \mbox{\cref{sec:transfer}} & Sec.~\ref*{sec:transfer}, \mbox{\hyperref[nt:eigen]{p.~\pageref*{nt:eigen}}} \\
+$s_0$ & Sum of the increments, the constrained variable & \mbox{\cref{sec:transfer}} & Sec.~\ref*{sec:transfer}, \mbox{\hyperref[nt:constraint]{p.~\pageref*{nt:constraint}}} \\
+$\hat d$ & Average of the field $d_i$ & \mbox{\cref{sec:transfer}} & Lem.~\ref*{nt:dbar}, \mbox{\hyperref[nt:dbar]{p.~\pageref*{nt:dbar}}} \\
+$g$, $\nu_p$ & Direction array and the one-evaluation measure & \mbox{\cref{sec:consequences}} & Sec.~\ref*{sec:consequences}, \mbox{\hyperref[nt:nu]{p.~\pageref*{nt:nu}}} \\
+$L_b(g;\cE)$, $\eta_W$ & Restricted integral and a generic small positive error & \mbox{\cref{sec:consequences}} & Sec.~\ref*{sec:consequences}, \mbox{\hyperref[nt:nu]{p.~\pageref*{nt:nu}}} \\
+$\rho$, $\beta$ & Fraction $|I|/m$ of an arc and the mean of $\overline{b_i}$ on it & \mbox{\cref{sec:consequences}} & Prop.~\ref*{prop:one}, \mbox{\hyperref[nt:rho]{p.~\pageref*{nt:rho}}} \\
+$\kappa_i$, $|\ell|$ & Shift cost, total number of chosen means & \mbox{\cref{sec:consequences}} & Sec.~\ref*{sec:consequences}, \mbox{\hyperref[nt:shifts]{p.~\pageref*{nt:shifts}}} \\
+$B_b(g,h)$ & Integral of the product of two bordered determinants & \mbox{\cref{sec:consequences}} & Sec.~\ref*{sec:consequences}, \mbox{\hyperref[nt:border]{p.~\pageref*{nt:border}}} \\
+$p'$, $q'$, $l$, $\gamma$ & Reference points, path length and tilt in the decay estimate & \mbox{\cref{sec:consequences}} & Sec.~\ref*{sec:consequences}, \mbox{\hyperref[nt:far]{p.~\pageref*{nt:far}}} \\
+$X_D$, $L_b(B)$ & Block-diagonal part and the integral with a matrix direction & \mbox{\cref{sec:rotations}} & Sec.~\ref*{sec:rotations}, \mbox{\hyperref[nt:xd]{p.~\pageref*{nt:xd}}} \\
+$C_{ia}$, $\cI$ & Cofactor and the integration with its weight & \mbox{\cref{sec:rotations}} & Sec.~\ref*{sec:rotations}, \mbox{\hyperref[nt:cof]{p.~\pageref*{nt:cof}}} \\
+$z_{ia}$, $P_j$ & Conjugated Gaussian variables and polynomials & \mbox{\cref{sec:rotations}} & Sec.~\ref*{sec:rotations}, \mbox{\hyperref[nt:barg]{p.~\pageref*{nt:barg}}} \\
+$f$, $F(Z)$, $\eps$ & Test function, Laplace functional, scale $N^{-1/2}$ & \mbox{\cref{sec:rotations}} & Prop.~\ref*{nt:rotate}, \mbox{\hyperref[nt:rotate]{p.~\pageref*{nt:rotate}}} \\
+$H$, $F_s$, $D_{ab'}$ & Shift array, shifted functional, rotation derivative & \mbox{\cref{sec:rotations}} & Sec.~\ref*{sec:rotations}, \mbox{\hyperref[nt:ibp]{p.~\pageref*{nt:ibp}}} \\
+$n_0$, $M$, $\cZ_I$ & Number of arcs, size of the shifts, roots for one arc & \mbox{\cref{sec:poisson}} & Sec.~\ref*{sec:poisson}, \mbox{\hyperref[nt:arcs]{p.~\pageref*{nt:arcs}}} \\
+$\cZ(f)$ & Sum of $f$ over a point set & \mbox{\cref{sec:poisson}} & Sec.~\ref*{sec:poisson}, \mbox{\hyperref[nt:arcs]{p.~\pageref*{nt:arcs}}} \\
+$\E^u$, $R$ & Palm expectation given a root at $u$, radius & \mbox{\cref{sec:poisson}} & Sec.~\ref*{sec:poisson}, \mbox{\hyperref[nt:palm]{p.~\pageref*{nt:palm}}} \\
+$h_0$, $\zeta$, $D$ & Point weight, rescaled random measure, unit disk & \mbox{\cref{sec:poisson}} & Sec.~\ref*{sec:poisson}, \mbox{\hyperref[nt:disk]{p.~\pageref*{nt:disk}}} \\
+$r_0$, $r_1$, $r_2$, $\Lambda_r$ & Smoothing radii and truncated logarithmic kernel & \mbox{\cref{sec:poisson}} & Sec.~\ref*{sec:poisson}, \mbox{\hyperref[nt:disk]{p.~\pageref*{nt:disk}}} \\
+$\mathfrak K$, $\psi_{r_1}$, $\lambda_0$ & Smoothed kernel, mollifier, limiting mean measure & \mbox{\cref{sec:poisson}} & Sec.~\ref*{sec:poisson}, \mbox{\hyperref[nt:disk]{p.~\pageref*{nt:disk}}} \\
+$U$, $\cZ_{U,H}$, $\Phi^U_\eta(f)$ & Roots with a shift on a set of blocks and the weighted root sum & \mbox{\cref{sec:poisson}} & Sec.~\ref*{sec:poisson}, \mbox{\hyperref[nt:core]{p.~\pageref*{nt:core}}} \\
+$J$, $\omega(\Ln)$ & Contour radius and the far-field error & \mbox{\cref{sec:poisson}} & Lem.~\ref*{lem:core}, \mbox{\hyperref[lem:core]{p.~\pageref*{lem:core}}} \\
+$g_s$, $P$, $\Phi(s)$ & Interpolation, determinant and interpolated trace & \mbox{\cref{sec:poisson}} & Sec.~\ref*{sec:poisson}, \mbox{\hyperref[nt:interp]{p.~\pageref*{nt:interp}}} \\
+$\chi_\sigma$, $\chi_s$ & Derivatives of a root in the two parameters & \mbox{\cref{sec:poisson}} & Sec.~\ref*{sec:poisson}, \mbox{\hyperref[nt:interp]{p.~\pageref*{nt:interp}}} \\
+$h_I$, $f_I$, $p_I$ & Random shift of an arc, its mean density, its occupation probability & \mbox{\cref{sec:poisson}} & Sec.~\ref*{sec:poisson}, \mbox{\hyperref[nt:super]{p.~\pageref*{nt:super}}}, \mbox{\hyperref[nt:random]{p.~\pageref*{nt:random}}}, \mbox{\hyperref[nt:occupy]{p.~\pageref*{nt:occupy}}} \\
+$\Ln$, $C_{\Ln}$, $I^\circ$ & Trimming length, its constant, core of an arc & \mbox{\cref{sec:poisson}} & Sec.~\ref*{sec:poisson}, \mbox{\hyperref[nt:super]{p.~\pageref*{nt:super}}} \\
+\end{longtable}
+\end{document}
